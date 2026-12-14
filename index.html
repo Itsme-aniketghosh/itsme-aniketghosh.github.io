@@ -7389,6 +7389,16 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
       v.play().catch(() => {});
       btn.hidden = true; v.focus();
     });
+    // When the full cut ends, go back to the silent loop and the button.
+    const loopSrc = v.querySelector('source').getAttribute('src');
+    v.addEventListener('ended', () => {
+      if (!full) return;
+      full = false;
+      v.src = loopSrc; v.loop = true; v.muted = true; v.controls = false;
+      if (btn) btn.hidden = false;
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
+      else v.controls = true;
+    });
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.controls = true; return; }
     new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) v.pause();
