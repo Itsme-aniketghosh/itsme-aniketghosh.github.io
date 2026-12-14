@@ -3911,7 +3911,7 @@
                 <li class="story-ch">
                   <span class="story-when">Now</span>
                   <p>
-                    Ground-truth probes for language models at
+                    Interpretability research at
                     <a href="https://sparai.org/projects/f26/recX1zoRhxvqP5RD3/" target="_blank" rel="noopener noreferrer">SPAR</a>
                     with <a href="https://mamerzouk.github.io/" target="_blank" rel="noopener noreferrer">Mohamed Amine Merzouk</a> (Mila &amp; McGill)
                     and <a href="https://www.adamoberman.net/" target="_blank" rel="noopener noreferrer">Adam Oberman</a> (McGill, LawZero),
@@ -4136,21 +4136,14 @@
               mentored by <a href="https://mamerzouk.github.io/" target="_blank" rel="noopener noreferrer">Mohamed Amine Merzouk</a>
               (postdoctoral researcher, Mila &amp; McGill) and <a href="https://www.adamoberman.net/" target="_blank" rel="noopener noreferrer">Adam Oberman</a>
               (full professor at McGill, member of Mila, research advisor at LawZero).
-              Most safety probing starts from a human concept &mdash; deception, sandbagging, sycophancy &mdash;
-              and hunts for its direction in activation space, inheriting noisy labels and fragile transfer.
-              This project inverts that: it admits only probe targets whose ground truth is exact and
-              computable from the output itself, so every claim stays falsifiable.
             </p>
             <ul class="timeline-points">
               <li>Output: first-author arXiv paper, <a href="https://arxiv.org/abs/2611.36832" target="_blank" rel="noopener noreferrer"><em>Token Tells</em></a>, with Merzouk and Oberman</li>
-              <li>Training ground-truth probes: end-of-sequence hazard, repetition onset, copy-versus-generate, format validity</li>
-              <li>Scored on calibration rather than noisy human labels, giving the method a validation floor</li>
-              <li>Building outward from the team's length-probe work toward a joint diagnostic panel</li>
             </ul>
             <div class="tags">
               <span class="tag">Interpretability</span>
-              <span class="tag">Linear Probes</span>
-              <span class="tag">Calibration</span>
+              <span class="tag">Steering Vectors</span>
+              <span class="tag">Backdoor Auditing</span>
               <span class="tag">Evaluations</span>
               <span class="tag">AI Safety</span>
             </div>
@@ -4433,8 +4426,8 @@
           </div>
           <div class="proj-body">
             <h3 class="proj-name">Meridian: API-Migration Intelligence</h3>
-            <p class="proj-ctx">IE 7374 MLOps course project · 3rd Place, MLOps Innovation Expo</p>
-            <p class="proj-desc">Architected a production ML system over 22 repos and Jira and led its 6-person team, reviewing and merging all 230 PRs. Deployed on Cloud Run with Docker, Terraform and GitHub Actions at p95 333&nbsp;ms, with nightly drift checks that caught real drift (PSI 0.46). The LLM agents sit behind layered fallbacks (model → rules → template) and a fact-checking guardrail that caught 200/200 planted errors with zero false rejects; five self-improving loops change production only through pre-set rules. A random-forest defect-risk model (Optuna, MLflow) beat the baseline at 0.268 vs 0.214 PR-AUC, and the promotion gate rejected 3 of 3 planted bad models.</p>
+            <p class="proj-ctx">MLOps course project · 3rd Place, MLOps Innovation Expo</p>
+            <p class="proj-desc">Architected a production-grade ML system over 22 repos and Jira and led its 6-person team, reviewing and merging all 230 PRs. Deployed on Cloud Run with Docker, Terraform and GitHub Actions at p95 333&nbsp;ms, with nightly drift checks that caught real drift (PSI 0.46). The LLM agents sit behind layered fallbacks (model → rules → template) and a fact-checking guardrail that caught 200/200 planted errors with zero false rejects; five self-improving loops change production only through pre-set rules. A random-forest defect-risk model (Optuna, MLflow) beat the baseline at 0.268 vs 0.214 PR-AUC, and the promotion gate rejected 3 of 3 planted bad models.</p>
           </div>
           <div class="proj-footer">
             <div class="proj-tags">
@@ -4515,7 +4508,7 @@
           <div class="proj-body">
             <h3 class="proj-name">Autonomous Multi-Agent Trading Simulation</h3>
             <p class="proj-ctx">MCP · OpenAI Agents SDK</p>
-            <p class="proj-desc">4 AI traders (Warren, George, Ray, Cathie) with 6 MCP servers, 44 tools, each managing $10k portfolios.</p>
+            <p class="proj-desc">4 AI traders (Warren, George, Ray, Cathie) on the OpenAI Agents SDK with 6 MCP servers and 44 tools, each managing a simulated $10k portfolio.</p>
           </div>
           <div class="proj-footer">
             <div class="proj-tags">
