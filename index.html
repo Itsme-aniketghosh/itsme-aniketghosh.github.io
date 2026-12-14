@@ -2493,9 +2493,17 @@
     .feature-media { background: #0c0c12; display: flex; flex-direction: column; justify-content: center; }
     .feature-media video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
     .feature-media figcaption {
-      font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.06em;
-      color: var(--muted); padding: 0.75rem 1.25rem;
+      font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.06em; line-height: 1.6;
+      color: var(--muted); padding: 0.9rem 1.25rem; display: grid; gap: 0.6rem; justify-items: start;
     }
+    .feature-media figcaption a { text-decoration: underline; text-underline-offset: 2px; }
+    .feature-play {
+      font: inherit; font-size: 0.7rem; letter-spacing: 0.06em; color: var(--bg); background: var(--text);
+      border: 0; padding: 0.45rem 0.8rem; cursor: pointer; transition: opacity 0.2s ease;
+    }
+    .feature-play:hover { opacity: 0.85; }
+    .feature-play:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+    .feature-play[hidden] { display: none; }
     .feature-body { background: var(--surface); padding: 2.25rem; display: flex; flex-direction: column; gap: 0.9rem; }
     .feature-eyebrow {
       font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
@@ -4377,7 +4385,10 @@
                  aria-label="Meridian's launch video, silent loop: an internal API being retired, followed through the website by each role">
             <source src="media/meridian-launch.mp4" type="video/mp4">
           </video>
-          <figcaption>Launch video, silent loop &middot; Northwind is a made-up company; the website and data are real</figcaption>
+          <figcaption>
+            <button type="button" class="feature-play" data-feature-full="media/meridian-launch-full.mp4">&#9654; Watch the full launch video, with sound (60&nbsp;s)</button>
+            <span>Northwind is a made-up company; the website and data are real. Music: &ldquo;Happy Beats / Business Moves vol. 1&rdquo; by Sascha Ende (<a href="https://ende.app" target="_blank" rel="noopener noreferrer">ende.app</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</span>
+          </figcaption>
         </figure>
         <div class="feature-body">
           <span class="feature-eyebrow">Featured &middot; Production ML</span>
@@ -4400,9 +4411,7 @@
             <div><dt>3rd</dt><dd>MLOps Innovation Expo</dd></div>
           </dl>
           <div class="feature-links">
-            <a href="https://github.com/Itsme-aniketghosh/Meridian" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
-            <a href="https://github.com/Itsme-aniketghosh/Meridian/blob/main/docs/media/meridian-launch-northwind.mp4" target="_blank" rel="noopener noreferrer">Full video, with sound &nearr;</a>
-            <a href="https://github.com/Itsme-aniketghosh/Meridian/blob/main/Model-Pipeline/report/REPORT.md" target="_blank" rel="noopener noreferrer">Model report &nearr;</a>
+            <a href="https://github.com/Itsme-aniketghosh/Meridian#readme" target="_blank" rel="noopener noreferrer">Read the README on GitHub &nearr;</a>
           </div>
         </div>
       </article>
@@ -7371,9 +7380,20 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
   (function () {
     const v = document.querySelector('[data-feature-video]');
     if (!v) return;
+    let full = false;
+    // The button swaps the silent loop for the full cut with sound and controls.
+    const btn = document.querySelector('[data-feature-full]');
+    if (btn) btn.addEventListener('click', () => {
+      full = true;
+      v.src = btn.dataset.featureFull; v.loop = false; v.muted = false; v.controls = true;
+      v.play().catch(() => {});
+      btn.hidden = true; v.focus();
+    });
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.controls = true; return; }
-    new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => { v.controls = true; }) : v.pause(); },
-      { threshold: 0.35 }).observe(v);
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) v.pause();
+      else if (!full) v.play().catch(() => { v.controls = true; });
+    }, { threshold: 0.35 }).observe(v);
   })();
 </script>
 </body>
