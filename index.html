@@ -631,7 +631,7 @@
 
     .rh-picks {
       display: flex;
-      width: 100%; max-width: 620px;
+      width: 100%; max-width: 900px;
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
@@ -686,7 +686,7 @@
     .rh-icons svg { width: 17px; height: 17px; display: block; }
 
     body.rh-locked { overflow: hidden; }
-    @media (max-width: 560px) {
+    @media (max-width: 760px) {
       .rh-picks { flex-direction: column; max-width: 420px; }
       .rh-pick + .rh-pick { border-left: none; border-top: 1px solid var(--border); }
       .rh-pick-go { margin-top: 0.6rem; }
@@ -2461,6 +2461,25 @@
     }
     .bento-cell:hover .proj-arrow { transform: translate(3px, -3px); }
 
+    /* Collapsible groups: course builds, earlier papers, all certificates */
+    .more { margin-top: 1px; }
+    .more > summary {
+      list-style: none; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding: 1.1rem 1.5rem; background: var(--surface); border: 1px solid var(--border);
+      font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text);
+      transition: background 0.2s ease;
+    }
+    .more > summary::-webkit-details-marker { display: none; }
+    .more > summary::after { content: '+'; font-size: 1.1rem; line-height: 1; transition: transform 0.2s ease; }
+    .more[open] > summary::after { transform: rotate(45deg); }
+    .more > summary:hover { background: rgb(var(--text-rgb) / 0.04); }
+    .more > summary:focus-visible { outline: 1px solid var(--text); outline-offset: -3px; }
+    .more-note { text-transform: none; letter-spacing: 0.02em; color: var(--muted); margin-left: auto; text-align: right; }
+    .more > .bento-grid, .more > .research-grid, .more > .certs-grid { margin-top: 1px; }
+    .more .bento-cell, .more .research-card { opacity: 1; transform: none; }
+    .research-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
     /* Featured project: Meridian, above the bento grid */
     .feature {
       display: grid;
@@ -3637,49 +3656,45 @@
     <!-- ─── HERO ─── -->
     <section class="hero" id="hero">
       <div class="hero-left">
-        <span class="hero-tag" id="heroTag">Interpretability Research Mentee @ SPAR</span>
+        <span class="hero-tag" id="heroTag">Interpretability Researcher · Production ML</span>
         <h1 class="hero-name" id="heroName" aria-label="Aniket Ghosh">
           <span class="name-word"><span class="nw-inner">Aniket</span></span>
           <span class="name-word"><span class="nw-inner">Ghosh.</span></span>
         </h1>
         <div class="hero-marquee-wrap" id="heroMarquee" aria-hidden="true">
           <div class="hero-marquee-track">
-            <span class="hero-marquee-item">AI/ML Engineer</span><span class="hero-marquee-item hero-marquee-sep">+</span>
-            <span class="hero-marquee-item">Multi-Agent Systems</span><span class="hero-marquee-item hero-marquee-sep">+</span>
-            <span class="hero-marquee-item">NLP</span><span class="hero-marquee-item hero-marquee-sep">+</span>
-            <span class="hero-marquee-item">Computer Vision</span><span class="hero-marquee-item hero-marquee-sep">+</span>
-            <span class="hero-marquee-item">MLOps</span><span class="hero-marquee-item hero-marquee-sep">+</span>
-            <span class="hero-marquee-item">Molecular AI</span><span class="hero-marquee-item hero-marquee-sep">+</span>
-            <span class="hero-marquee-item">Reinforcement Learning</span><span class="hero-marquee-item hero-marquee-sep">+</span>
-            <span class="hero-marquee-item">Medical Imaging</span><span class="hero-marquee-item hero-marquee-sep">+</span>
             <span class="hero-marquee-item">Mechanistic Interpretability</span><span class="hero-marquee-item hero-marquee-sep">+</span>
-            <span class="hero-marquee-item">AI/ML Engineer</span><span class="hero-marquee-item hero-marquee-sep">+</span>
-            <span class="hero-marquee-item">Multi-Agent Systems</span><span class="hero-marquee-item hero-marquee-sep">+</span>
-            <span class="hero-marquee-item">NLP</span><span class="hero-marquee-item hero-marquee-sep">+</span>
-            <span class="hero-marquee-item">Computer Vision</span><span class="hero-marquee-item hero-marquee-sep">+</span>
+            <span class="hero-marquee-item">Production ML</span><span class="hero-marquee-item hero-marquee-sep">+</span>
+            <span class="hero-marquee-item">AI Safety</span><span class="hero-marquee-item hero-marquee-sep">+</span>
             <span class="hero-marquee-item">MLOps</span><span class="hero-marquee-item hero-marquee-sep">+</span>
-            <span class="hero-marquee-item">Molecular AI</span><span class="hero-marquee-item hero-marquee-sep">+</span>
+            <span class="hero-marquee-item">LLM Evals</span><span class="hero-marquee-item hero-marquee-sep">+</span>
+            <span class="hero-marquee-item">Distributed Training</span><span class="hero-marquee-item hero-marquee-sep">+</span>
             <span class="hero-marquee-item">Reinforcement Learning</span><span class="hero-marquee-item hero-marquee-sep">+</span>
-            <span class="hero-marquee-item">Medical Imaging</span><span class="hero-marquee-item hero-marquee-sep">+</span>
             <span class="hero-marquee-item">Mechanistic Interpretability</span><span class="hero-marquee-item hero-marquee-sep">+</span>
+            <span class="hero-marquee-item">Production ML</span><span class="hero-marquee-item hero-marquee-sep">+</span>
+            <span class="hero-marquee-item">AI Safety</span><span class="hero-marquee-item hero-marquee-sep">+</span>
+            <span class="hero-marquee-item">MLOps</span><span class="hero-marquee-item hero-marquee-sep">+</span>
+            <span class="hero-marquee-item">LLM Evals</span><span class="hero-marquee-item hero-marquee-sep">+</span>
+            <span class="hero-marquee-item">Distributed Training</span><span class="hero-marquee-item hero-marquee-sep">+</span>
+            <span class="hero-marquee-item">Reinforcement Learning</span><span class="hero-marquee-item hero-marquee-sep">+</span>
           </div>
         </div>
         <p class="hero-desc" id="heroDesc">
-          Interpretability researcher at SPAR, mentored by researchers from Mila, McGill and LawZero.
-          Before this I built Varosync's drug-development ML stack from scratch: a knowledge graph
-          over millions of molecules and 7&ndash;8B molecular embedding models trained on an
-          800M-molecule corpus. MS AI at Northeastern Khoury (4.0). I ship interpretable ML for
-          problems where being wrong has consequences.
+          An interpretability researcher who ships. At SPAR I test whether what a model represents
+          is what it actually uses, with mentors from Mila, McGill and LawZero. In production I was
+          Varosync's sole ML engineer, training 7&ndash;8B molecular embedding models on a multi-GPU
+          Nebius cluster, and I led <a href="#meridian"><strong>Meridian</strong></a>, an MLOps system
+          that took 3rd at the MLOps Innovation Expo. MS AI at Northeastern Khoury (4.0).
         </p>
         <div class="avail-pill">
           <span class="avail-dot"></span>
           Open to full-time ML/AI roles starting April 2027.
         </div>
         <div class="hero-ctas" id="heroCtas">
-          <a href="https://ag-hosh-my-digital-twin.hf.space/" target="_blank" rel="noopener noreferrer" class="btn btn-filled">Talk to My AI Twin</a>
-          <a href="https://itsme-aniketghosh.github.io/blog/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Read My Blog</a>
-          <button type="button" class="btn btn-outline" data-resume-hub aria-haspopup="dialog">Resume</button>
-          <a href="#projects" class="btn btn-ghost">View Work</a>
+          <button type="button" class="btn btn-filled" data-resume-hub aria-haspopup="dialog">Resume</button>
+          <a href="#projects" class="btn btn-outline">View Work</a>
+          <a href="https://ag-hosh-my-digital-twin.hf.space/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Talk to My AI Twin</a>
+          <a href="https://itsme-aniketghosh.github.io/blog/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Read My Blog</a>
         </div>
         <div class="hero-socials" id="heroSocials">
           <a href="https://github.com/Itsme-aniketghosh" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
@@ -3985,7 +4000,7 @@
 
       <!-- The grind, stated plainly -->
       <p class="edu-manifest reveal">
-        <span class="mf-lead">Six years, summarized:</span> <a class="mf mf-link" href="#experience" aria-label="Four research and industry roles. Jump to Experience.">four research and industry roles,</a> <a class="mf mf-link" href="#research" aria-label="Three papers. Jump to Research.">three papers,</a> <a class="mf mf-link" href="#research" aria-label="One patent filed. Jump to Research.">one patent filed,</a> <a class="mf mf-link" href="#experience" aria-label="Three teaching posts. Jump to Experience.">three teaching posts,</a> <span class="mf">130 students as a TA,</span> <a class="mf mf-link" href="#certifications" aria-label="One selective AI-safety cohort. Jump to Certifications.">one selective AI-safety cohort,</a> <span class="mf">and a 4.0 in both degrees.</span> <span class="mf-kicker">Still going.</span>
+        <span class="mf-lead">Six years, summarized:</span> <a class="mf mf-link" href="#experience" aria-label="Four research and industry roles. Jump to Experience.">four research and industry roles,</a> <a class="mf mf-link" href="#research" aria-label="Three papers. Jump to Research.">three papers,</a> <a class="mf mf-link" href="#research" aria-label="One patent filed. Jump to Research.">one patent filed,</a> <a class="mf mf-link" href="#experience" aria-label="Three teaching posts. Jump to Experience.">three teaching posts,</a> <span class="mf">220 students as a TA,</span> <a class="mf mf-link" href="#certifications" aria-label="One selective AI-safety cohort. Jump to Certifications.">one selective AI-safety cohort,</a> <span class="mf">and a 4.0 in both degrees.</span> <span class="mf-kicker">Still going.</span>
       </p>
 
       <div class="edu-cards">
@@ -4002,7 +4017,7 @@
             <p class="edu-school"><a href="https://www.khoury.northeastern.edu/" target="_blank" rel="noopener noreferrer">Northeastern University · Khoury College of Computer Sciences</a> · Boston, MA</p>
             <ul class="edu-points">
               <li><strong>Alongside the degree</strong> — AI/ML Engineer at <a href="https://varosync.com/" target="_blank" rel="noopener noreferrer">Varosync</a>, summer 2026 · Interpretability Research Mentee at <a href="https://sparai.org/projects/f26/recX1zoRhxvqP5RD3/" target="_blank" rel="noopener noreferrer">SPAR</a>, fall 2026 · Led <a href="#meridian">Meridian</a>, a production-grade MLOps system, to 3rd place at the MLOps Innovation Expo</li>
-              <li><strong>Teaching</strong> — TA for CS 5800 Algorithms with Prof. Luowen Qian, a course I took and now teach, 90 students, selected again for Spring 2027 · TA for graduate NLP, 40 students · Teaching Co-Lead, <a href="https://cssh.northeastern.edu/ethics/aide-summer/" target="_blank" rel="noopener noreferrer">AIDE '26</a>, a 12-session ML lab I built for a Sloan-funded cohort of philosophy PhDs</li>
+              <li><strong>Teaching</strong> — Graduate TA for 220 students over three terms: CS 5800 Algorithms with Prof. Luowen Qian, a course I took and now teach (Fall 2026 and Spring 2027, about 90 each), and graduate NLP (Spring 2026, about 40) · Teaching Co-Lead, <a href="https://cssh.northeastern.edu/ethics/aide-summer/" target="_blank" rel="noopener noreferrer">AIDE '26</a>, a 12-session ML lab I built for a Sloan-funded cohort of philosophy PhDs</li>
               <li><strong>Coursework</strong> — CS 7180 Actionable Interpretable Methods, a PhD seminar with Prof. Byron Wallace · CS 5100 Foundations of AI · CS 5800 Algorithms · <em>this term:</em> CS 5180 Reinforcement Learning with Prof. Robert Platt, IE 7374 MLOps with Dr. Ramin Mohammadi</li>
               <li><strong>Beyond the classroom</strong> — <a href="https://bluedot.org/courses/technical-ai-safety" target="_blank" rel="noopener noreferrer">BlueDot</a> Technical AI Safety, certified July 2026 · Graduate Student Senator, Northeastern GSG</li>
             </ul>
@@ -4110,6 +4125,7 @@
             <span class="skill-pill">OpenAI Agents SDK</span>
             <span class="skill-pill">Claude Code</span>
             <span class="skill-pill">Cursor</span>
+            <span class="skill-pill">Codex</span>
             <span class="skill-pill">Prompt Engineering</span>
           </div>
         </div>
@@ -4200,36 +4216,6 @@
           <div class="timeline-body">
             <div class="timeline-top">
               <div>
-                <h3 class="timeline-company"><a href="https://www.khoury.northeastern.edu/" target="_blank" rel="noopener noreferrer">Northeastern University</a></h3>
-                <p class="timeline-role">Teaching Assistant, CS 5800 Algorithms</p>
-                <p class="timeline-role" style="font-size:0.78rem; margin-top:0.2rem; color:var(--muted);">Khoury College, Boston, MA</p>
-              </div>
-              <div class="timeline-meta">
-                <span class="timeline-date">Sep 2026 – Dec 2026</span>
-                <span class="now-badge">NOW</span>
-              </div>
-            </div>
-            <p class="timeline-desc">
-              TA for CS 5800 Algorithms under Professor Luowen Qian, covering algorithm design
-              and analysis for the graduate core.
-            </p>
-            <ul class="timeline-points">
-              <li>Supporting 90 graduate students across problem sets, office hours, and grading</li>
-              <li>Selected again for Spring 2027; my third TA term at Khoury, after the graduate NLP course</li>
-            </ul>
-            <div class="tags">
-              <span class="tag">Algorithms</span>
-              <span class="tag">Teaching</span>
-              <span class="tag">Complexity Analysis</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-entry reveal">
-          <span class="timeline-num">03</span>
-          <div class="timeline-body">
-            <div class="timeline-top">
-              <div>
                 <h3 class="timeline-company"><a href="https://varosync.com/" target="_blank" rel="noopener noreferrer">Varosync, Inc.</a></h3>
                 <p class="timeline-role">AI/ML Engineer</p>
                 <p class="timeline-role" style="font-size:0.78rem; margin-top:0.2rem; color:var(--muted);">San Francisco, CA · remote from Boston</p>
@@ -4244,14 +4230,13 @@
               models, and the pipeline through to the live query path.
             </p>
             <ul class="timeline-points">
-              <li>Awarded the Summer 2026 Research Fellowship (Varosync, Inc. with NYCEDC's NYC AI Nexus) for delivering Trialfecta's v0 asset evidence pipeline, safety-aware drug embeddings and benchmark evaluation harness &middot; <a href="varosync-research-fellowship.pdf" target="_blank" rel="noopener noreferrer">View credential</a></li>
-              <li>Built a biomedical knowledge graph from scratch, spanning millions of molecules</li>
-              <li>Trained 7&ndash;8B parameter molecular embedding models on an 800M-molecule corpus across a multi-GPU cluster, owning data curation, distributed training, checkpointing and evaluation</li>
+              <li>Trained 7&ndash;8B parameter molecular embedding models on an 800M-molecule corpus on a multi-GPU Nebius cluster, owning data curation, distributed training, checkpointing and evaluation</li>
+              <li>Built a biomedical knowledge graph over millions of molecules from scratch, and everything downstream of the gold labels: featurization, vector indexing, retrieval logic and the user query path</li>
               <li>Caught the retrieval benchmark training on future outcomes in 123 of 133 cases; swapped k-fold for a leave-one-group-out, point-in-time split and took post-cutoff training evidence from 21.8% to 0%</li>
               <li>Shipped a modified version of my probe-guided quantization method into production, deciding where capacity goes across layers in those models. Paper in preparation.</li>
-              <li>Owned everything downstream of the gold labels: featurization, vector indexing, retrieval logic, and the user query path</li>
               <li>Owned ML infrastructure across a hybrid cloud stack: AWS, Nebius (GPU training), and Mithril (inference/batch)</li>
-              <li>Claude Code and Cursor wired into the daily agentic loop</li>
+              <li>Claude Code, Codex and Cursor wired into the daily agentic loop</li>
+              <li>Awarded the Summer 2026 Research Fellowship (Varosync, Inc. with NYCEDC's NYC AI Nexus) for delivering Trialfecta's v0 asset evidence pipeline, safety-aware drug embeddings and benchmark evaluation harness &middot; <a href="varosync-research-fellowship.pdf" target="_blank" rel="noopener noreferrer">View credential</a></li>
             </ul>
             <div class="tags">
               <span class="tag">Knowledge Graphs</span>
@@ -4266,73 +4251,39 @@
         </div>
 
         <div class="timeline-entry reveal">
-          <span class="timeline-num">04</span>
+          <span class="timeline-num">03</span>
           <div class="timeline-body">
             <div class="timeline-top">
               <div>
-                <h3 class="timeline-company"><a href="https://cssh.northeastern.edu/ethics/aide-summer/" target="_blank" rel="noopener noreferrer">AI and Data Ethics Summer Program</a></h3>
-                <p class="timeline-role">Teaching Co-Lead, Machine Learning Lab</p>
-                <p class="timeline-role" style="font-size:0.78rem; margin-top:0.2rem; color:var(--muted);">Northeastern University · Part-time alongside Varosync</p>
+                <h3 class="timeline-company"><a href="https://www.khoury.northeastern.edu/" target="_blank" rel="noopener noreferrer">Northeastern University</a></h3>
+                <p class="timeline-role">Graduate Teaching Assistant · AIDE Teaching Co-Lead</p>
+                <p class="timeline-role" style="font-size:0.78rem; margin-top:0.2rem; color:var(--muted);">Khoury College and the Ethics Institute, Boston, MA</p>
               </div>
               <div class="timeline-meta">
-                <span class="timeline-date">May 2026 – Aug 2026</span>
+                <span class="timeline-date">Jan 2026 – May 2027</span>
+                <span class="now-badge">NOW</span>
               </div>
             </div>
             <p class="timeline-desc">
-              Nine-week summer intensive led by <a href="https://cssh.northeastern.edu/faculty/kathleen-katie-creel/" target="_blank" rel="noopener noreferrer">Kathleen (Katie) Creel</a>, funded by the Alfred P. Sloan Foundation, bringing together
-              ~10-12 philosophy PhD students from institutions across the country for training in
-              ML, AI ethics, and metascience. Designed and led a 12-session hands-on ML lab
-              built from scratch: Python, fairness, differential privacy, neural networks
-              by hand, transformers, epistemic simulations, and mechanistic interpretability.
+              Graduate TA for 220 students over three terms, and co-lead of a summer ML lab for philosophy PhD students.
             </p>
             <ul class="timeline-points">
-              <li>Designed and led 12 hands-on ML lab sessions for philosophy PhD students</li>
-              <li>Taught sparse autoencoders, the logit lens, and linear probing hands-on using nnsight and NDIF</li>
-              <li>Built curriculum from the ground up on fairness, interpretability, and agent-based modeling</li>
-              <li>Program funded by the Alfred P. Sloan Foundation with a metascience focus</li>
+              <li>CS 5800 Algorithms with Professor Luowen Qian, Fall 2026 and Spring 2027, about 90 students each term: problem sets, office hours and grading</li>
+              <li>Graduate NLP with <a href="https://linkedin.com/in/amirtahmasebi" target="_blank" rel="noopener noreferrer">Professor Amir Tahmasebi</a>, Jan&ndash;May 2026, about 40 students: ran the weekly PyTorch labs, from basics through transformer implementation</li>
+              <li>Teaching Co-Lead of the <a href="https://cssh.northeastern.edu/ethics/aide-summer/" target="_blank" rel="noopener noreferrer">AIDE</a> ML lab, May&ndash;Aug 2026: designed and led 12 hands-on sessions for a Sloan-funded cohort of philosophy PhD students in <a href="https://cssh.northeastern.edu/faculty/kathleen-katie-creel/" target="_blank" rel="noopener noreferrer">Katie Creel</a>'s program, including sparse autoencoders, the logit lens and linear probing in nnsight and NDIF</li>
             </ul>
             <div class="tags">
-              <span class="tag">Curriculum Design</span>
-              <span class="tag">ML Education</span>
-              <span class="tag">AI Ethics</span>
-              <span class="tag">Mechanistic Interpretability</span>
               <span class="tag">Teaching</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-entry reveal">
-          <span class="timeline-num">05</span>
-          <div class="timeline-body">
-            <div class="timeline-top">
-              <div>
-                <h3 class="timeline-company">Northeastern University</h3>
-                <p class="timeline-role">Teaching Assistant, NLP</p>
-                <p class="timeline-role" style="font-size:0.78rem; margin-top:0.2rem; color:var(--muted);">Khoury College, Boston, MA</p>
-              </div>
-              <div class="timeline-meta">
-                <span class="timeline-date">Jan 2026 – May 2026</span>
-              </div>
-            </div>
-            <p class="timeline-desc">
-              Taught the PyTorch and deep-learning labs for <a href="https://linkedin.com/in/amirtahmasebi" target="_blank" rel="noopener noreferrer">Professor Amir Tahmasebi</a>'s
-              graduate NLP course, from fundamentals through transformer architectures.
-            </p>
-            <ul class="timeline-points">
-              <li>Ran weekly hands-on labs: PyTorch basics through transformer implementation</li>
-              <li>Supported 40 graduate students across assignments, projects, and grading</li>
-            </ul>
-            <div class="tags">
-              <span class="tag">PyTorch</span>
+              <span class="tag">Algorithms</span>
               <span class="tag">NLP</span>
-              <span class="tag">Deep Learning</span>
-              <span class="tag">Teaching</span>
+              <span class="tag">Curriculum Design</span>
+              <span class="tag">Mechanistic Interpretability</span>
             </div>
           </div>
         </div>
 
         <div class="timeline-entry reveal">
-          <span class="timeline-num">06</span>
+          <span class="timeline-num">04</span>
           <div class="timeline-body">
             <div class="timeline-top">
               <div>
@@ -4366,7 +4317,7 @@
         </div>
 
         <div class="timeline-entry reveal">
-          <span class="timeline-num">07</span>
+          <span class="timeline-num">05</span>
           <div class="timeline-body">
             <div class="timeline-top">
               <div>
@@ -4393,59 +4344,21 @@
         </div>
 
         <div class="timeline-entry reveal">
-          <span class="timeline-num">08</span>
+          <span class="timeline-num">06</span>
           <div class="timeline-body">
             <div class="timeline-top">
               <div>
-                <h3 class="timeline-company"><a href="https://www.novotelkolkata.com/" target="_blank" rel="noopener noreferrer">Novotel Kolkata Hotel and Residences</a></h3>
-                <p class="timeline-role">Cloud Infrastructure Industrial Trainee</p>
-                <p class="timeline-role" style="font-size:0.78rem; margin-top:0.2rem; color:var(--muted);">Kolkata, India</p>
+                <h3 class="timeline-company">Earlier</h3>
+                <p class="timeline-role">Kolkata, India</p>
               </div>
               <div class="timeline-meta">
-                <span class="timeline-date">Dec 2022 – Jan 2023</span>
+                <span class="timeline-date">2016 – 2025</span>
               </div>
             </div>
-            <p class="timeline-desc">
-              Facilitated IT system migration from local servers to Oracle cloud infrastructure.
-              Supported IT operations for a 1000+ room property.
-            </p>
-            <div class="tags">
-              <span class="tag">Cloud Migration</span>
-              <span class="tag">Oracle</span>
-              <span class="tag">IT Infrastructure</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-entry reveal">
-          <span class="timeline-num">09</span>
-          <div class="timeline-body">
-            <div class="timeline-top">
-              <div>
-                <h3 class="timeline-company"><a href="https://www.hope-foundation.in/" target="_blank" rel="noopener noreferrer">The Hope Foundation</a></h3>
-                <p class="timeline-role">Volunteer Educator and Mentor</p>
-                <p class="timeline-role" style="font-size:0.78rem; margin-top:0.2rem; color:var(--muted);">Kolkata, India</p>
-              </div>
-              <div class="timeline-meta">
-                <span class="timeline-date">2016 – May 2025 (7 years active)</span>
-              </div>
-            </div>
-            <p class="timeline-desc">
-              Taught mathematics and computer science to 10 underprivileged students
-              over seven years. Developed custom learning materials and structured
-              lesson plans that broke complex topics into manageable concepts.
-            </p>
             <ul class="timeline-points">
-              <li>7 years of active teaching to underprivileged students</li>
-              <li>Developed custom learning materials for math and CS</li>
-              <li>Provided mentorship beyond academic subjects</li>
+              <li>Volunteer educator at <a href="https://www.hope-foundation.in/" target="_blank" rel="noopener noreferrer">The Hope Foundation</a>, 2016&ndash;2025: seven years teaching math and computer science to underprivileged students, with materials and lesson plans I wrote</li>
+              <li>Cloud infrastructure trainee at <a href="https://www.novotelkolkata.com/" target="_blank" rel="noopener noreferrer">Novotel Kolkata</a>, Dec 2022&ndash;Jan 2023: helped move a 1,000+ room property's IT systems from local servers to Oracle Cloud</li>
             </ul>
-            <div class="tags">
-              <span class="tag">Teaching</span>
-              <span class="tag">Mentorship</span>
-              <span class="tag">Social Impact</span>
-              <span class="tag">Education</span>
-            </div>
           </div>
         </div>
 
@@ -4508,7 +4421,7 @@
           <div class="proj-body">
             <h3 class="proj-name">Sufficient Cause Disambiguation</h3>
             <p class="proj-ctx">CS 7180 · Byron Wallace · Khoury College</p>
-            <p class="proj-desc">Falsified a standard assumption in mechanistic interpretability: separator tokens score 1.000 LDA accuracy at every deep layer swept in Llama-3-8B-Instruct but cause 0% prediction flips under causal patching, proving probing accuracy and causal relevance are independent properties. Built a three-part pipeline (LDA + gradient attribution + causal patching) hitting 448× compression at 99.6% accuracy and a 100% flip rate at α=2, applied to LLM resume screening where name-swapped resumes flip at 95.8% and account for 62% of the model's highest-uncertainty Fit decisions.</p>
+            <p class="proj-desc">On Llama-3-8B-Instruct, separator tokens give subclass identity at 1.000 LDA accuracy at every deep layer swept, yet patching along those directions flips 0% of predictions: the most readable place was the wrong place to intervene. I applied the same pipeline (LDA, gradient attribution, causal patching) to LLM resume screening, where name-swapped resumes made up 62% of the model's least certain Fit decisions.</p>
           </div>
           <div class="proj-footer">
             <div class="proj-tags">
@@ -4522,11 +4435,63 @@
           </div>
         </div>
 
+        <!-- MetaWalker -->
+        <div class="bento-cell span-2 reveal">
+          <a class="bento-main-link" href="https://github.com/Itsme-aniketghosh/MetaWalker" target="_blank" rel="noopener noreferrer" aria-label="MetaWalker: Learned Optimizers — open on GitHub" data-dest="GitHub ↗"></a>
+          <div class="proj-top">
+            <span class="proj-num">02</span>
+            <div class="proj-links">
+              <a href="https://pypi.org/project/metawalker/" target="_blank" rel="noopener noreferrer" aria-label="PyPI"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+              <a href="https://github.com/Itsme-aniketghosh/MetaWalker" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+            </div>
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-name">MetaWalker: Learned Optimizers</h3>
+            <p class="proj-ctx">Open source · PyPI package</p>
+            <p class="proj-desc">A scikit-learn GridSearchCV drop-in whose learned Bayesian-optimization policy beats Optuna's GP sampler on 76&ndash;100% of benchmarks, about 190&times; faster. The optimizer is meta-trained with evolution strategies on synthetic problems and run zero-shot; pointed at reward-hacking honeypots, it found a strong one in a median of 6 PPO runs (CMA-ES 17, GP-BO 46).</p>
+          </div>
+          <div class="proj-footer">
+            <div class="proj-tags">
+              <span class="proj-tag">Learned Optimizers</span>
+              <span class="proj-tag">Evolution Strategies</span>
+              <span class="proj-tag">Reinforcement Learning</span>
+              <span class="proj-tag">PyPI</span>
+            </div>
+            <span class="proj-metric">pip install metawalker</span>
+            <span class="proj-arrow"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+          </div>
+        </div>
+
+        <!-- Probe-Guided Quantization -->
+        <div class="bento-cell reveal">
+          <a class="bento-main-link" href="https://github.com/Itsme-aniketghosh/probe-guided-quantization" target="_blank" rel="noopener noreferrer" aria-label="Probe-Guided Quantization — open on GitHub" data-dest="GitHub ↗"></a>
+          <div class="proj-top">
+            <span class="proj-num">03</span>
+            <div class="proj-links">
+              <a href="https://github.com/Itsme-aniketghosh/probe-guided-quantization" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+            </div>
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-name">Probe-Guided Quantization</h3>
+            <p class="proj-ctx">Interpretability for compression · a modified version runs at Varosync</p>
+            <p class="proj-desc">Per-layer linear probes pick which layers keep their bits: a 5-bit average keeps 99&ndash;100% of full-precision accuracy on 3 unseen datasets, against 16&ndash;41% for uniform post-training quantization. Picks bit-widths in seconds rather than by Hessian or hardware search (HAWQ, HAQ), and extends to Qwen2.5-3B.</p>
+          </div>
+          <div class="proj-footer">
+            <div class="proj-tags">
+              <span class="proj-tag">Quantization</span>
+              <span class="proj-tag">Linear Probes</span>
+              <span class="proj-tag">Interpretability</span>
+            </div>
+            <span class="proj-metric">5-bit avg</span>
+            <span class="proj-arrow"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+          </div>
+        </div>
+
         <!-- RAG Digital Twin - span 2 -->
         <div class="bento-cell span-2 reveal">
           <a class="bento-main-link" href="https://ag-hosh-my-digital-twin.hf.space/" target="_blank" rel="noopener noreferrer" aria-label="RAG-based Digital Twin — open live demo" data-dest="Live Demo ↗"></a>
           <div class="proj-top">
-            <span class="proj-num">02</span>
+            <span class="proj-num">04</span>
             <div class="proj-links">
               <span class="live-badge">Live</span>
               <a href="https://github.com/Itsme-aniketghosh/LLM-my-digital-twin" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
@@ -4550,35 +4515,11 @@
           </div>
         </div>
 
-        <!-- Autonomous Traders - span 1 -->
-        <div class="bento-cell reveal">
-          <a class="bento-main-link" href="https://github.com/Itsme-aniketghosh/autonomous-traders-mcp" target="_blank" rel="noopener noreferrer" aria-label="Autonomous Multi-Agent Trading Simulation — open on GitHub" data-dest="GitHub ↗"></a>
-          <div class="proj-top">
-            <span class="proj-num">03</span>
-            <div class="proj-links">
-              <a href="https://github.com/Itsme-aniketghosh/autonomous-traders-mcp" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-            </div>
-          </div>
-          <div class="proj-body">
-            <h3 class="proj-name">Autonomous Multi-Agent Trading Simulation</h3>
-            <p class="proj-ctx">MCP · OpenAI Agents SDK</p>
-            <p class="proj-desc">4 AI traders (Warren, George, Ray, Cathie) on the OpenAI Agents SDK with 6 MCP servers and 44 tools, each managing a simulated $10k portfolio.</p>
-          </div>
-          <div class="proj-footer">
-            <div class="proj-tags">
-              <span class="proj-tag">MCP</span>
-              <span class="proj-tag">Multi-Agent</span>
-              <span class="proj-tag">Gradio</span>
-            </div>
-            <span class="proj-arrow"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
-          </div>
-        </div>
-
         <!-- Biomedical KG - span 1 -->
         <div class="bento-cell reveal">
           <a class="bento-main-link" href="https://github.com/Itsme-aniketghosh/biomedical-link-prediction" target="_blank" rel="noopener noreferrer" aria-label="Biomedical KG Link Prediction — open on GitHub" data-dest="GitHub ↗"></a>
           <div class="proj-top">
-            <span class="proj-num">04</span>
+            <span class="proj-num">05</span>
             <div class="proj-links">
               <a href="https://github.com/Itsme-aniketghosh/biomedical-link-prediction" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
             </div>
@@ -4599,10 +4540,10 @@
         </div>
 
         <!-- Grokking - span 2 -->
-        <div class="bento-cell span-2 reveal">
+        <div class="bento-cell span-3 reveal">
           <a class="bento-main-link" href="https://github.com/Itsme-aniketghosh/grokking-fourier-circuits" target="_blank" rel="noopener noreferrer" aria-label="Grokking and Fourier Features — open on GitHub" data-dest="GitHub ↗"></a>
           <div class="proj-top">
-            <span class="proj-num">05</span>
+            <span class="proj-num">06</span>
             <div class="proj-links">
               <a href="https://github.com/Itsme-aniketghosh/grokking-fourier-circuits" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
             </div>
@@ -4623,11 +4564,41 @@
           </div>
         </div>
 
+      </div>
+
+      <details class="more">
+        <summary>Built during the AI Engineer courses <span class="more-note">4 agent and LLM-app builds</span></summary>
+        <div class="bento-grid">
+
+        <!-- Autonomous Traders - span 1 -->
+        <div class="bento-cell span-2">
+          <a class="bento-main-link" href="https://github.com/Itsme-aniketghosh/autonomous-traders-mcp" target="_blank" rel="noopener noreferrer" aria-label="Autonomous Multi-Agent Trading Simulation — open on GitHub" data-dest="GitHub ↗"></a>
+          <div class="proj-top">
+            <span class="proj-num">07</span>
+            <div class="proj-links">
+              <a href="https://github.com/Itsme-aniketghosh/autonomous-traders-mcp" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+            </div>
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-name">Autonomous Multi-Agent Trading Simulation</h3>
+            <p class="proj-ctx">MCP · OpenAI Agents SDK</p>
+            <p class="proj-desc">4 AI traders (Warren, George, Ray, Cathie) on the OpenAI Agents SDK with 6 MCP servers and 44 tools, each managing a simulated $10k portfolio.</p>
+          </div>
+          <div class="proj-footer">
+            <div class="proj-tags">
+              <span class="proj-tag">MCP</span>
+              <span class="proj-tag">Multi-Agent</span>
+              <span class="proj-tag">Gradio</span>
+            </div>
+            <span class="proj-arrow"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+          </div>
+        </div>
+
         <!-- CrewAI -->
-        <div class="bento-cell reveal">
+        <div class="bento-cell">
           <a class="bento-main-link" href="https://github.com/Itsme-aniketghosh/crewai" target="_blank" rel="noopener noreferrer" aria-label="CrewAI Multi-Agent Collection — open on GitHub" data-dest="GitHub ↗"></a>
           <div class="proj-top">
-            <span class="proj-num">06</span>
+            <span class="proj-num">08</span>
             <div class="proj-links">
               <a href="https://github.com/Itsme-aniketghosh/crewai" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
             </div>
@@ -4648,10 +4619,10 @@
         </div>
 
         <!-- Cybersecurity -->
-        <div class="bento-cell reveal">
+        <div class="bento-cell">
           <a class="bento-main-link" href="https://github.com/Itsme-aniketghosh/LLM-Cybersecurity-Analyzer" target="_blank" rel="noopener noreferrer" aria-label="AI-Powered Code Security Analyzer — open on GitHub" data-dest="GitHub ↗"></a>
           <div class="proj-top">
-            <span class="proj-num">07</span>
+            <span class="proj-num">09</span>
             <div class="proj-links">
               <a href="https://github.com/Itsme-aniketghosh/LLM-Cybersecurity-Analyzer" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
             </div>
@@ -4671,10 +4642,10 @@
         </div>
 
         <!-- Deep Research -->
-        <div class="bento-cell reveal">
+        <div class="bento-cell span-2">
           <a class="bento-main-link" href="https://ag-hosh-deepresearch.hf.space/" target="_blank" rel="noopener noreferrer" aria-label="AI Research Assistant — open live demo" data-dest="Live Demo ↗"></a>
           <div class="proj-top">
-            <span class="proj-num">08</span>
+            <span class="proj-num">10</span>
             <div class="proj-links">
               <span class="live-badge">Live</span>
               <a href="https://github.com/Itsme-aniketghosh/LLM-Deep-Research" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
@@ -4695,7 +4666,8 @@
           </div>
         </div>
 
-      </div>
+        </div>
+      </details>
     </section>
 
     <!-- ─── RESEARCH ─── -->
@@ -4724,32 +4696,11 @@
             <span class="tag">Backdoor Auditing</span>
             <span class="tag">AI Safety</span>
           </div>
+          <div class="research-links">
           <a class="research-link" href="https://arxiv.org/abs/2611.36832" target="_blank" rel="noopener noreferrer">
             <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> Read on arXiv
           </a>
-        </div>
-
-        <div class="research-card reveal">
-          <span class="research-status published">Published · LessWrong</span>
-          <h3 class="research-title">Better Honeypots, Fewer Tries: Training an Optimizer to Make PPO Cheat</h3>
-          <p class="research-desc">
-            Turned hand-built reward-hacking honeypots into a black-box search: 169 numbers define a
-            gridworld level and PPO's hyperparameters, and a level scores by how often freshly trained
-            PPO takes the cheating shortcut instead of the honest key, door, goal route. A small RL
-            optimizer trained with evolution strategies on cheap synthetic functions, then applied with
-            no further training, reached its first strong level in a median of 6 PPO runs (CMA-ES 17,
-            GP-BO 46). At the same PPO budget, a panel of learned optimizers plus CMA-ES found levels
-            where PPO cheated 90% of the time, against 70% for CMA-ES alone.
-          </p>
-          <div class="tags">
-            <span class="tag">Reward Hacking</span>
-            <span class="tag">Learned Optimizers</span>
-            <span class="tag">Reinforcement Learning</span>
-            <span class="tag">AI Safety</span>
           </div>
-          <a class="research-link" href="https://www.lesswrong.com/posts/QDh99yfGc2WvyotcR/better-honeypots-fewer-tries-training-an-optimizer-to-make-2" target="_blank" rel="noopener noreferrer">
-            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> Read on LessWrong
-          </a>
         </div>
 
         <div class="research-card reveal">
@@ -4768,9 +4719,14 @@
             <span class="tag">Causal Ablation</span>
             <span class="tag">Interpretability</span>
           </div>
+          <div class="research-links">
           <a class="research-link" href="https://www.lesswrong.com/posts/rzdZSGcinM4DEMaKG/truth-probes-follow-the-persona-but-the-answer-doesn-t-go-1" target="_blank" rel="noopener noreferrer">
             <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> Read on LessWrong
           </a>
+          <a class="research-link" href="https://github.com/Itsme-aniketghosh/persona-belief" target="_blank" rel="noopener noreferrer">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> Code on GitHub
+          </a>
+          </div>
         </div>
 
         <div class="research-card reveal">
@@ -4791,9 +4747,42 @@
             <span class="tag">Activation Patching</span>
             <span class="tag">AI Safety</span>
           </div>
+          <div class="research-links">
           <a class="research-link" href="https://www.lesswrong.com/posts/6iPEuEnguEtmtaqyJ/function-vectors-as-a-model-diffing-tool-17-heads-repair-a" target="_blank" rel="noopener noreferrer">
             <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> Read on LessWrong
           </a>
+          <a class="research-link" href="https://github.com/Itsme-aniketghosh/function-vectors" target="_blank" rel="noopener noreferrer">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> Code on GitHub
+          </a>
+          </div>
+        </div>
+
+        <div class="research-card reveal">
+          <span class="research-status published">Published · LessWrong</span>
+          <h3 class="research-title">Better Honeypots, Fewer Tries: Training an Optimizer to Make PPO Cheat</h3>
+          <p class="research-desc">
+            Turned hand-built reward-hacking honeypots into a black-box search: 169 numbers define a
+            gridworld level and PPO's hyperparameters, and a level scores by how often freshly trained
+            PPO takes the cheating shortcut instead of the honest key, door, goal route. A small RL
+            optimizer trained with evolution strategies on cheap synthetic functions, then applied with
+            no further training, reached its first strong level in a median of 6 PPO runs (CMA-ES 17,
+            GP-BO 46). At the same PPO budget, a panel of learned optimizers plus CMA-ES found levels
+            where PPO cheated 90% of the time, against 70% for CMA-ES alone.
+          </p>
+          <div class="tags">
+            <span class="tag">Reward Hacking</span>
+            <span class="tag">Learned Optimizers</span>
+            <span class="tag">Reinforcement Learning</span>
+            <span class="tag">AI Safety</span>
+          </div>
+          <div class="research-links">
+          <a class="research-link" href="https://www.lesswrong.com/posts/QDh99yfGc2WvyotcR/better-honeypots-fewer-tries-training-an-optimizer-to-make-2" target="_blank" rel="noopener noreferrer">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> Read on LessWrong
+          </a>
+          <a class="research-link" href="https://github.com/Itsme-aniketghosh/MetaWalker" target="_blank" rel="noopener noreferrer">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> Code on GitHub
+          </a>
+          </div>
         </div>
 
         <div class="research-card reveal">
@@ -4812,12 +4801,23 @@
             <span class="tag">Interpretability</span>
             <span class="tag">LLM Compression</span>
           </div>
+          <div class="research-links">
           <a class="research-link" href="https://www.lesswrong.com/posts/oJJyYDgPD95jEfvQx/linear-probes-tell-you-where-quantization-will-hurt" target="_blank" rel="noopener noreferrer">
             <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> Read on LessWrong
           </a>
+          <a class="research-link" href="https://github.com/Itsme-aniketghosh/probe-guided-quantization" target="_blank" rel="noopener noreferrer">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> Code on GitHub
+          </a>
+          </div>
         </div>
 
-        <div class="research-card reveal">
+      </div>
+
+      <details class="more">
+        <summary>Earlier work, undergrad <span class="more-note">Springer first-author paper · IEEE paper with patent filed · histopathology</span></summary>
+        <div class="research-grid">
+
+        <div class="research-card">
           <span class="research-status published">AISC 2024 · In Press</span>
           <h3 class="research-title">Intelligent Traffic Sign Detection System</h3>
           <p class="research-desc">
@@ -4834,7 +4834,26 @@
           </div>
         </div>
 
-        <div class="research-card reveal">
+        <div class="research-card">
+          <span class="research-status published">Published · IEEE &amp; Patent Filed</span>
+          <h3 class="research-title">Lightweight Hybrid DNN-GNN for Network Intrusion Detection</h3>
+          <p class="research-desc">
+            A 80K-parameter hybrid architecture combining a statistical DNN branch with a pseudo-GNN (MLP) branch fused via learnable adaptive weights. Achieves 99.64% accuracy on CIC-IDS-2017, outperforming Transformer-based systems with 1,250x fewer parameters. Enables real-time inference at over 16,000 flows/second on edge hardware.
+          </p>
+          <div class="tags">
+            <span class="tag">Cybersecurity</span>
+            <span class="tag">GNN</span>
+            <span class="tag">Adaptive Fusion</span>
+            <span class="tag">Edge Deployment</span>
+          </div>
+          <div class="research-links">
+          <a class="research-link" href="https://ieeexplore.ieee.org/document/11518522/" target="_blank" rel="noopener noreferrer">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> View on IEEE Xplore
+          </a>
+          </div>
+        </div>
+
+        <div class="research-card">
           <span class="research-status other">Research Project</span>
           <h3 class="research-title">ML Pipeline for Histopathological Cell Segmentation</h3>
           <p class="research-desc">
@@ -4850,24 +4869,8 @@
           </div>
         </div>
 
-        <div class="research-card reveal">
-          <span class="research-status published">Published · IEEE &amp; Patent Filed</span>
-          <h3 class="research-title">Lightweight Hybrid DNN-GNN for Network Intrusion Detection</h3>
-          <p class="research-desc">
-            A 80K-parameter hybrid architecture combining a statistical DNN branch with a pseudo-GNN (MLP) branch fused via learnable adaptive weights. Achieves 99.64% accuracy on CIC-IDS-2017, outperforming Transformer-based systems with 1,250x fewer parameters. Enables real-time inference at over 16,000 flows/second on edge hardware.
-          </p>
-          <div class="tags">
-            <span class="tag">Cybersecurity</span>
-            <span class="tag">GNN</span>
-            <span class="tag">Adaptive Fusion</span>
-            <span class="tag">Edge Deployment</span>
-          </div>
-          <a class="research-link" href="https://ieeexplore.ieee.org/document/11518522/" target="_blank" rel="noopener noreferrer">
-            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> View on IEEE Xplore
-          </a>
         </div>
-
-      </div>
+      </details>
     </section>
 
     <!-- ─── CERTIFICATIONS ─── -->
@@ -4921,7 +4924,9 @@
         </span>
       </a>
 
-      <div class="certs-grid reveal-stagger">
+      <details class="more">
+        <summary>All certificates <span class="more-note">12 courses and profiles</span></summary>
+        <div class="certs-grid">
 
         <div class="cert-card">
           <p class="cert-category">Deep Learning and AI</p>
@@ -4996,6 +5001,7 @@
         </div>
 
       </div>
+      </details>
     </section>
 
     <!-- ─── CONTACT ─── -->
@@ -5023,7 +5029,8 @@
         <div class="contact-links-row reveal-stagger">
           <a href="https://github.com/Itsme-aniketghosh" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://linkedin.com/in/aniketghosh-" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="resume.pdf" target="_blank" rel="noopener noreferrer">Production Resume</a>
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer">ML Engineer Resume</a>
+          <a href="resume-ai.pdf" target="_blank" rel="noopener noreferrer">AI Engineer Resume</a>
           <a href="resume-safety.pdf" target="_blank" rel="noopener noreferrer">Research Resume</a>
           <a href="https://itsme-aniketghosh.github.io/blog/" target="_blank" rel="noopener noreferrer">My Blog</a>
           <a href="https://www.lesswrong.com/users/aniket-ghosh" target="_blank" rel="noopener noreferrer">LessWrong</a>
@@ -5542,7 +5549,7 @@
         { short: 'Varosync', type: 'past role', name: 'Varosync, Inc.', role: 'AI/ML Engineer · San Francisco, CA', find: 'Varosync',
           skills: ['Python', 'SQL', 'Bash', 'AWS', 'Docker', 'GitHub Actions', 'SLURM', 'CI/CD',
                    'Knowledge Graphs', 'RAG', 'Explainable AI', 'Model Quantization', 'accelerate',
-                   'NumPy', 'pandas', 'Git', 'Linux', 'Claude Code', 'Cursor'] },
+                   'NumPy', 'pandas', 'Git', 'Linux', 'Claude Code', 'Codex', 'Cursor'] },
         // Ran the PyTorch / transformer labs for the graduate NLP course.
         { short: 'Khoury TA', type: 'teaching', name: 'Northeastern · Khoury College', role: 'TA · CS 5800 Algorithms, graduate NLP', find: 'Northeastern University',
           skills: ['Python', 'PyTorch', 'NLP', 'Transformers', 'C / C++'] },
@@ -5564,7 +5571,7 @@
           skills: ['YOLOv8', 'Computer Vision', 'PyTorch', 'Medical Imaging', 'Mechanistic Interpretability', 'Model Quantization'] },
         // 8 shipped builds: 2 mech-interp studies, agent systems, a biomedical KG
         // link-predictor (RF + embeddings), RAG twin.
-        { short: 'Projects', type: 'shipped work', name: 'Shipped Projects', role: '8 builds · 2 live demos', sel: '#projects .bento-grid',
+        { short: 'Projects', type: 'shipped work', name: 'Shipped Projects', role: '11 builds · 2 live demos', sel: '#projects .bento-grid',
           skills: ['RAG', 'Hugging Face', 'CrewAI', 'MCP', 'OpenAI Agents SDK', 'Multi-Agent Systems',
                    'FastAPI', 'Terraform', 'GCP', 'Docker', 'PyTorch', 'scikit-learn', 'Prompt Engineering',
                    'Knowledge Graphs', 'Mechanistic Interpretability', 'Transformers', 'Explainable AI',
@@ -6366,18 +6373,24 @@
   </button>
   <div class="rh-stage">
     <div class="rh-choose">
-      <h2 class="rh-q" id="rhQ">Are you looking for a <em>builder</em>, or a <em>researcher</em>?</h2>
+      <h2 class="rh-q" id="rhQ">Which <em>role</em> are you hiring for?</h2>
       <div class="rh-picks">
-        <a class="rh-pick" href="resume.pdf" target="_blank" rel="noopener noreferrer">
-          <span class="rh-pick-k">Builder</span>
-          <span class="rh-pick-d">I build ML that ends up in production. First ML engineer on a small team, I stood up its drug-development stack from scratch.</span>
-          <span class="rh-pick-role">Engineer · Data Scientist · Computational Bio</span>
+        <a class="rh-pick" href="resume-safety.pdf" target="_blank" rel="noopener noreferrer">
+          <span class="rh-pick-k">Research</span>
+          <span class="rh-pick-d">Interpretability and safety research, with the engineering to run it at scale.</span>
+          <span class="rh-pick-role">Interpretability · AI Safety · Research Engineer</span>
           <span class="rh-pick-go">Resume <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </a>
-        <a class="rh-pick" href="resume-safety.pdf" target="_blank" rel="noopener noreferrer">
-          <span class="rh-pick-k">Researcher</span>
-          <span class="rh-pick-d">I dig into how those models actually work, and apply ML to biology and medicine.</span>
-          <span class="rh-pick-role">Interpretability · AI Safety · Computational Bio</span>
+        <a class="rh-pick" href="resume.pdf" target="_blank" rel="noopener noreferrer">
+          <span class="rh-pick-k">ML Engineer</span>
+          <span class="rh-pick-d">Production ML: 7&ndash;8B models on multi-GPU clusters, MLOps, deployment.</span>
+          <span class="rh-pick-role">ML Engineer · MLOps · Distributed Training</span>
+          <span class="rh-pick-go">Resume <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+        <a class="rh-pick" href="resume-ai.pdf" target="_blank" rel="noopener noreferrer">
+          <span class="rh-pick-k">AI Engineer</span>
+          <span class="rh-pick-d">LLM applications and agents, retrieval, evals and guardrails.</span>
+          <span class="rh-pick-role">LLM Apps · Agents · Evals</span>
           <span class="rh-pick-go">Resume <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </a>
       </div>
