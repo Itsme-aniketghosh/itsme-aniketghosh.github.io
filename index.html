@@ -22,13 +22,13 @@
   <meta property="og:url" content="https://itsme-aniketghosh.github.io/">
   <meta property="og:site_name" content="Aniket Ghosh">
   <meta property="og:title" content="Aniket Ghosh | AI/ML Engineer">
-  <meta property="og:description" content="Interpretability researcher at SPAR and first author of Token Tells (arXiv 2026). Formerly AI/ML Engineer at Varosync. MS AI student, Khoury College of Computer Sciences, Northeastern University (GPA 4.0, May 2027). Taught the ML lab for AIDE '26 at Northeastern's Ethics Institute (Sloan-funded). BlueDot Impact technical AI safety — certified July 2026.">
+  <meta property="og:description" content="Interpretability researcher at SPAR. Formerly AI/ML Engineer at Varosync. MS AI student, Khoury College of Computer Sciences, Northeastern University (GPA 4.0, May 2027). Taught the ML lab for AIDE '26 at Northeastern's Ethics Institute (Sloan-funded). BlueDot Impact technical AI safety — certified July 2026.">
   <meta property="og:image" content="https://itsme-aniketghosh.github.io/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Aniket Ghosh | AI/ML Engineer">
-  <meta name="twitter:description" content="Interpretability researcher at SPAR and first author of Token Tells (arXiv 2026). Formerly AI/ML Engineer at Varosync. MS AI student, Khoury College of Computer Sciences, Northeastern University (GPA 4.0, May 2027). Taught the ML lab for AIDE '26 at Northeastern's Ethics Institute (Sloan-funded). BlueDot Impact technical AI safety — certified July 2026.">
+  <meta name="twitter:description" content="Interpretability researcher at SPAR. Formerly AI/ML Engineer at Varosync. MS AI student, Khoury College of Computer Sciences, Northeastern University (GPA 4.0, May 2027). Taught the ML lab for AIDE '26 at Northeastern's Ethics Institute (Sloan-funded). BlueDot Impact technical AI safety — certified July 2026.">
   <meta name="twitter:image" content="https://itsme-aniketghosh.github.io/og-image.jpg">
   <meta property="og:locale" content="en_US">
   <meta property="og:image:alt" content="Aniket Ghosh — AI/ML Engineer and MS AI student at Northeastern University">
@@ -66,7 +66,7 @@
           "height": 630
         },
         "jobTitle": "AI/ML Engineer, Interpretability Researcher",
-        "description": "Interpretability research mentee at SPAR (Supervised Program for AI Research), where he first-authored the arXiv paper Token Tells. Previously AI/ML Engineer at Varosync, Inc., where he was the sole ML engineer and trained 7–8B parameter molecular embedding models on an 800M-molecule corpus. MS in Artificial Intelligence at Northeastern University Khoury College (GPA 4.0, expected May 2027). Teaching Co-Lead for the AI and Data Ethics Summer Program (AIDE) at Northeastern's Ethics Institute, funded by the Alfred P. Sloan Foundation. Certified in BlueDot Impact's technical AI safety programme — a selective cohort covering alignment research, mechanistic interpretability, and frontier safety methods. Research in mechanistic interpretability, NLP, computer vision, and medical AI. First-author Springer publication, IEEE publication, patent filed.",
+        "description": "Interpretability research mentee at SPAR (Supervised Program for AI Research). Previously AI/ML Engineer at Varosync, Inc., where he was the sole ML engineer and trained 7–8B parameter molecular embedding models on an 800M-molecule corpus. MS in Artificial Intelligence at Northeastern University Khoury College (GPA 4.0, expected May 2027). Teaching Co-Lead for the AI and Data Ethics Summer Program (AIDE) at Northeastern's Ethics Institute, funded by the Alfred P. Sloan Foundation. Certified in BlueDot Impact's technical AI safety programme — a selective cohort covering alignment research, mechanistic interpretability, and frontier safety methods. Research in mechanistic interpretability, NLP, computer vision, and medical AI. First-author Springer publication, IEEE publication, patent filed.",
         "affiliation": { "@id": "https://sparai.org/#organization" },
         "alumniOf": [
           { "@id": "https://www.northeastern.edu/#neu" },
@@ -2462,6 +2462,53 @@
     }
     .bento-cell:hover .proj-arrow { transform: translate(3px, -3px); }
 
+    /* Featured project: Meridian, above the bento grid */
+    .feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-bottom: 1px;
+      scroll-margin-top: 6rem;
+    }
+    .feature-media { background: #0c0c12; display: flex; flex-direction: column; justify-content: center; }
+    .feature-media video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+    .feature-media figcaption {
+      font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.06em;
+      color: var(--muted); padding: 0.75rem 1.25rem;
+    }
+    .feature-body { background: var(--surface); padding: 2.25rem; display: flex; flex-direction: column; gap: 0.9rem; }
+    .feature-eyebrow {
+      font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--bg); background: var(--text); align-self: flex-start; padding: 0.2rem 0.55rem;
+    }
+    .feature-name { font-family: var(--display); font-size: 2rem; font-weight: 700; line-height: 1.1; color: var(--text); }
+    .feature-ctx { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.05em; color: var(--muted); }
+    .feature-lede { font-size: 0.95rem; line-height: 1.65; color: var(--text); }
+    .feature-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
+    .feature-points li { font-size: 0.84rem; line-height: 1.6; color: var(--muted); padding-left: 1rem; position: relative; }
+    .feature-points li::before { content: '—'; position: absolute; left: 0; color: rgb(var(--text-rgb) / 0.35); }
+    .feature-points strong { color: var(--text); font-weight: 600; }
+    .feature-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); margin: 0.4rem 0 0; }
+    .feature-stats div { background: var(--surface); padding: 0.7rem 0.75rem; }
+    .feature-stats dt { font-family: var(--display); font-size: 1.15rem; font-weight: 700; color: var(--text); }
+    .feature-stats dd { margin: 0.15rem 0 0; font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.04em; color: var(--muted); }
+    .feature-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: auto; padding-top: 0.4rem; }
+    .feature-links a {
+      font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; color: var(--text);
+      border-bottom: 1px solid rgb(var(--text-rgb) / 0.3); padding-bottom: 2px; transition: border-color 0.2s ease;
+    }
+    .feature-links a:hover, .feature-links a:focus-visible { border-color: var(--text); }
+    @media (max-width: 1024px) {
+      .feature { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .feature-body { padding: 1.5rem; }
+      .feature-name { font-size: 1.6rem; }
+      .feature-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     /* ════════════════════════════════════
        11. RESEARCH
     ════════════════════════════════════ */
@@ -3619,7 +3666,7 @@
           </div>
         </div>
         <p class="hero-desc" id="heroDesc">
-          Interpretability researcher at SPAR, first author of <a href="https://arxiv.org/abs/2611.36832" target="_blank" rel="noopener noreferrer"><strong>Token Tells</strong></a> on arXiv.
+          Interpretability researcher at SPAR, mentored by researchers from Mila, McGill and LawZero.
           Before this I built Varosync's drug-development ML stack from scratch: a knowledge graph
           over millions of molecules and 7&ndash;8B molecular embedding models trained on an
           800M-molecule corpus. MS AI at Northeastern Khoury (4.0). I ship interpretable ML for
@@ -3777,7 +3824,7 @@
       <div class="curr-lines">
 
         <div class="curr-line"
-             data-full="Out on arXiv: Token Tells, my first-author SPAR paper"
+             data-full="Interpretability research at SPAR, with mentors from Mila, McGill and LawZero"
              data-tags="Interpretability,SPAR,Mila,McGill,LawZero">
           <span class="cl-dash" aria-hidden="true">—</span>
           <span class="cl-text"></span>
@@ -3915,8 +3962,6 @@
                     <a href="https://sparai.org/projects/f26/recX1zoRhxvqP5RD3/" target="_blank" rel="noopener noreferrer">SPAR</a>
                     with <a href="https://mamerzouk.github.io/" target="_blank" rel="noopener noreferrer">Mohamed Amine Merzouk</a> (Mila &amp; McGill)
                     and <a href="https://www.adamoberman.net/" target="_blank" rel="noopener noreferrer">Adam Oberman</a> (McGill, LawZero),
-                    which produced my first-author arXiv paper,
-                    <a href="https://arxiv.org/abs/2611.36832" target="_blank" rel="noopener noreferrer">Token Tells</a>,
                     and TA-ing CS 5800 Algorithms. Open to roles and collaborations across AI research and engineering. If that sounds like your team,
                     <a href="mailto:ghosh.anik@northeastern.edu">write to me</a>.
                   </p>
@@ -3957,7 +4002,7 @@
             <h3 class="edu-degree">MS, Artificial Intelligence</h3>
             <p class="edu-school"><a href="https://www.khoury.northeastern.edu/" target="_blank" rel="noopener noreferrer">Northeastern University · Khoury College of Computer Sciences</a> · Boston, MA</p>
             <ul class="edu-points">
-              <li><strong>Alongside the degree</strong> — Interpretability Research Mentee at <a href="https://sparai.org/projects/f26/recX1zoRhxvqP5RD3/" target="_blank" rel="noopener noreferrer">SPAR</a>, currently · AI/ML Engineer at <a href="https://varosync.com/" target="_blank" rel="noopener noreferrer">Varosync</a>, summer 2026</li>
+              <li><strong>Alongside the degree</strong> — AI/ML Engineer at <a href="https://varosync.com/" target="_blank" rel="noopener noreferrer">Varosync</a>, summer 2026 · Interpretability Research Mentee at <a href="https://sparai.org/projects/f26/recX1zoRhxvqP5RD3/" target="_blank" rel="noopener noreferrer">SPAR</a>, fall 2026 · Led <a href="#meridian">Meridian</a>, a production-grade MLOps system, to 3rd place at the MLOps Innovation Expo</li>
               <li><strong>Teaching</strong> — TA for CS 5800 Algorithms with Prof. Luowen Qian, a course I took and now teach, 90 students, selected again for Spring 2027 · TA for graduate NLP, 40 students · Teaching Co-Lead, <a href="https://cssh.northeastern.edu/ethics/aide-summer/" target="_blank" rel="noopener noreferrer">AIDE '26</a>, a 12-session ML lab I built for a Sloan-funded cohort of philosophy PhDs</li>
               <li><strong>Coursework</strong> — CS 7180 Actionable Interpretable Methods, a PhD seminar with Prof. Byron Wallace · CS 5100 Foundations of AI · CS 5800 Algorithms · <em>this term:</em> CS 5180 Reinforcement Learning with Prof. Robert Platt, IE 7374 MLOps with Dr. Ramin Mohammadi</li>
               <li><strong>Beyond the classroom</strong> — <a href="https://bluedot.org/courses/technical-ai-safety" target="_blank" rel="noopener noreferrer">BlueDot</a> Technical AI Safety, certified July 2026 · Graduate Student Senator, Northeastern GSG</li>
@@ -4414,40 +4459,49 @@
       <div class="section-head reveal-stagger">
         <h2 class="section-heading split-text">Projects</h2>
       </div>
-      <div class="bento-grid">
-
-        <!-- Meridian - span 3 (lead card) -->
-        <div class="bento-cell span-3 reveal">
-          <a class="bento-main-link" href="https://github.com/Itsme-aniketghosh/Meridian" target="_blank" rel="noopener noreferrer" aria-label="Meridian — open on GitHub" data-dest="GitHub ↗"></a>
-          <div class="proj-top">
-            <span class="proj-num">01</span>
-            <div class="proj-links">
-              <a href="https://github.com/Itsme-aniketghosh/Meridian" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-            </div>
-          </div>
-          <div class="proj-body">
-            <h3 class="proj-name">Meridian: API-Migration Intelligence</h3>
-            <p class="proj-ctx">IE 7374 MLOps course project · 3rd Place, MLOps Innovation Expo</p>
-            <p class="proj-desc">Architected a production-grade ML system over 22 repos and Jira and led its 6-person team, reviewing and merging all 230 PRs. Deployed on Cloud Run with Docker, Terraform and GitHub Actions at p95 333&nbsp;ms, with nightly drift checks that caught real drift (PSI 0.46). The LLM agents sit behind layered fallbacks (model → rules → template) and a fact-checking guardrail that caught 200/200 planted errors with zero false rejects; five self-improving loops change production only through pre-set rules. A random-forest defect-risk model (Optuna, MLflow) beat the baseline at 0.268 vs 0.214 PR-AUC, and the promotion gate rejected 3 of 3 planted bad models.</p>
-          </div>
-          <div class="proj-footer">
-            <div class="proj-tags">
-              <span class="proj-tag">MLOps</span>
-              <span class="proj-tag">Cloud Run</span>
-              <span class="proj-tag">Terraform</span>
-              <span class="proj-tag">LLM Agents</span>
-              <span class="proj-tag">Guardrails</span>
-            </div>
-            <span class="proj-metric">3rd place</span>
-            <span class="proj-arrow"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+      <article class="feature reveal" id="meridian" aria-labelledby="meridianName">
+        <figure class="feature-media">
+          <video data-feature-video muted loop playsinline preload="none" poster="media/meridian-poster.jpg"
+                 aria-label="Meridian's launch video, silent loop: an internal API being retired, followed through the website by each role">
+            <source src="media/meridian-launch.mp4" type="video/mp4">
+          </video>
+          <figcaption>Launch video, silent loop &middot; Northwind is a made-up company; the website and data are real</figcaption>
+        </figure>
+        <div class="feature-body">
+          <span class="feature-eyebrow">Featured &middot; Production ML</span>
+          <h3 class="feature-name" id="meridianName">Meridian</h3>
+          <p class="feature-ctx">IE 7374 MLOps &middot; 3rd Place, MLOps Innovation Expo &middot; I architected it and led the 6-person team</p>
+          <p class="feature-lede">
+            When a platform team retires an internal API, Meridian joins code, git history and Jira to show every
+            call site still using it, which team owns it, how risky each change is, and why the work has stalled.
+          </p>
+          <ul class="feature-points">
+            <li><strong>Built to run, not to demo.</strong> Deployed on Cloud Run with Docker, Terraform and GitHub Actions at p95 333&nbsp;ms; nightly drift checks trigger a retrain, and a promotion gate rejected 3 of 3 planted bad models.</li>
+            <li><strong>LLM agents with fallbacks on fallbacks.</strong> Model, then rules, then template, behind a fact-checking guardrail that caught 200 of 200 planted errors with zero false rejects.</li>
+            <li><strong>It improves itself, within limits.</strong> Five self-improving loops that change production only through rules set in advance.</li>
+            <li><strong>A model that earns its place.</strong> Random-forest defect-risk ranking (Optuna, MLflow) at 0.268 PR-AUC against a 0.214 baseline.</li>
+          </ul>
+          <dl class="feature-stats">
+            <div><dt>230</dt><dd>PRs reviewed and merged</dd></div>
+            <div><dt>333&nbsp;ms</dt><dd>p95 on Cloud Run</dd></div>
+            <div><dt>200/200</dt><dd>planted errors caught</dd></div>
+            <div><dt>3rd</dt><dd>MLOps Innovation Expo</dd></div>
+          </dl>
+          <div class="feature-links">
+            <a href="https://github.com/Itsme-aniketghosh/Meridian" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+            <a href="https://github.com/Itsme-aniketghosh/Meridian/blob/main/docs/media/meridian-launch-northwind.mp4" target="_blank" rel="noopener noreferrer">Full video, with sound &nearr;</a>
+            <a href="https://github.com/Itsme-aniketghosh/Meridian/blob/main/Model-Pipeline/report/REPORT.md" target="_blank" rel="noopener noreferrer">Model report &nearr;</a>
           </div>
         </div>
+      </article>
 
-        <!-- SCD - span 3 -->
+      <div class="bento-grid">
+
+        <!-- SCD - span 3 (lead card) -->
         <div class="bento-cell span-3 reveal">
           <a class="bento-main-link" href="https://github.com/Itsme-aniketghosh/Sufficient-Cause-Disambiguation" target="_blank" rel="noopener noreferrer" aria-label="Sufficient Cause Disambiguation — open on GitHub" data-dest="GitHub ↗"></a>
           <div class="proj-top">
-            <span class="proj-num">02</span>
+            <span class="proj-num">01</span>
             <div class="proj-links">
               <a href="https://github.com/Itsme-aniketghosh/Sufficient-Cause-Disambiguation" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
             </div>
@@ -4473,7 +4527,7 @@
         <div class="bento-cell span-2 reveal">
           <a class="bento-main-link" href="https://ag-hosh-my-digital-twin.hf.space/" target="_blank" rel="noopener noreferrer" aria-label="RAG-based Digital Twin — open live demo" data-dest="Live Demo ↗"></a>
           <div class="proj-top">
-            <span class="proj-num">03</span>
+            <span class="proj-num">02</span>
             <div class="proj-links">
               <span class="live-badge">Live</span>
               <a href="https://github.com/Itsme-aniketghosh/LLM-my-digital-twin" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
@@ -4501,7 +4555,7 @@
         <div class="bento-cell reveal">
           <a class="bento-main-link" href="https://github.com/Itsme-aniketghosh/autonomous-traders-mcp" target="_blank" rel="noopener noreferrer" aria-label="Autonomous Multi-Agent Trading Simulation — open on GitHub" data-dest="GitHub ↗"></a>
           <div class="proj-top">
-            <span class="proj-num">04</span>
+            <span class="proj-num">03</span>
             <div class="proj-links">
               <a href="https://github.com/Itsme-aniketghosh/autonomous-traders-mcp" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
             </div>
@@ -4525,7 +4579,7 @@
         <div class="bento-cell reveal">
           <a class="bento-main-link" href="https://github.com/Itsme-aniketghosh/biomedical-link-prediction" target="_blank" rel="noopener noreferrer" aria-label="Biomedical KG Link Prediction — open on GitHub" data-dest="GitHub ↗"></a>
           <div class="proj-top">
-            <span class="proj-num">05</span>
+            <span class="proj-num">04</span>
             <div class="proj-links">
               <a href="https://github.com/Itsme-aniketghosh/biomedical-link-prediction" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
             </div>
@@ -4549,7 +4603,7 @@
         <div class="bento-cell span-2 reveal">
           <a class="bento-main-link" href="https://github.com/Itsme-aniketghosh/grokking-fourier-circuits" target="_blank" rel="noopener noreferrer" aria-label="Grokking and Fourier Features — open on GitHub" data-dest="GitHub ↗"></a>
           <div class="proj-top">
-            <span class="proj-num">06</span>
+            <span class="proj-num">05</span>
             <div class="proj-links">
               <a href="https://github.com/Itsme-aniketghosh/grokking-fourier-circuits" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
             </div>
@@ -4574,7 +4628,7 @@
         <div class="bento-cell reveal">
           <a class="bento-main-link" href="https://github.com/Itsme-aniketghosh/crewai" target="_blank" rel="noopener noreferrer" aria-label="CrewAI Multi-Agent Collection — open on GitHub" data-dest="GitHub ↗"></a>
           <div class="proj-top">
-            <span class="proj-num">07</span>
+            <span class="proj-num">06</span>
             <div class="proj-links">
               <a href="https://github.com/Itsme-aniketghosh/crewai" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
             </div>
@@ -4598,7 +4652,7 @@
         <div class="bento-cell reveal">
           <a class="bento-main-link" href="https://github.com/Itsme-aniketghosh/LLM-Cybersecurity-Analyzer" target="_blank" rel="noopener noreferrer" aria-label="AI-Powered Code Security Analyzer — open on GitHub" data-dest="GitHub ↗"></a>
           <div class="proj-top">
-            <span class="proj-num">08</span>
+            <span class="proj-num">07</span>
             <div class="proj-links">
               <a href="https://github.com/Itsme-aniketghosh/LLM-Cybersecurity-Analyzer" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
             </div>
@@ -4621,7 +4675,7 @@
         <div class="bento-cell reveal">
           <a class="bento-main-link" href="https://ag-hosh-deepresearch.hf.space/" target="_blank" rel="noopener noreferrer" aria-label="AI Research Assistant — open live demo" data-dest="Live Demo ↗"></a>
           <div class="proj-top">
-            <span class="proj-num">09</span>
+            <span class="proj-num">08</span>
             <div class="proj-links">
               <span class="live-badge">Live</span>
               <a href="https://github.com/Itsme-aniketghosh/LLM-Deep-Research" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
@@ -4949,8 +5003,8 @@
       <div class="contact-inner">
         <h2 class="contact-heading reveal split-text">Reach Out</h2>
         <p class="contact-sub reveal">
-          I'm finishing my MS in AI at Northeastern (May 2027), with a first-author SPAR paper,
-          <strong>Token Tells</strong>, just out on arXiv, after a summer building the ML stack at
+          I'm finishing my MS in AI at Northeastern (May 2027), doing interpretability research
+          at <strong>SPAR</strong>, after a summer building the ML stack at
           <strong>Varosync, Inc.</strong> Now I'm looking for
           what's next: <strong>full-time roles</strong> starting April 2027, in ML engineering,
           AI research, or applied AI. If you're working on a hard problem
@@ -5478,7 +5532,7 @@
       }
 
       const SOURCES = [
-        // Token Tells: prompt tokens that carry a steering vector across models.
+        // SPAR interpretability research: steering, probes, nnsight / NDIF tooling.
         { short: 'SPAR', type: 'current role', name: 'SPAR', role: 'Research Mentee, Interpretability', find: 'SPAR',
           skills: ['Python', 'PyTorch', 'Linear Probes', 'Mechanistic Interpretability', 'AI Safety',
                    'nnsight', 'NDIF', 'PyTorch hooks'] },
@@ -7297,6 +7351,16 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
     canvas.addEventListener('webglcontextrestored', () => location.reload());
 
     size(true);
+  })();
+</script>
+<script>
+  /* Meridian video: play only while on screen, never for reduced motion */
+  (function () {
+    const v = document.querySelector('[data-feature-video]');
+    if (!v) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.controls = true; return; }
+    new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => { v.controls = true; }) : v.pause(); },
+      { threshold: 0.35 }).observe(v);
   })();
 </script>
 </body>
