@@ -16,8 +16,9 @@ Interpretability researcher with production engineering behind it. He has publis
 - GitHub: https://github.com/Itsme-aniketghosh
 - LessWrong: https://www.lesswrong.com/users/aniket-ghosh
 - Blog: https://itsme-aniketghosh.github.io/blog/
-- Resume (AI safety / research): https://itsme-aniketghosh.github.io/resume-safety.pdf
-- Resume (ML / AI engineering): https://itsme-aniketghosh.github.io/resume-ai.pdf
+- Resume (ML Engineer): https://itsme-aniketghosh.github.io/resume.pdf
+- Resume (AI Engineer): https://itsme-aniketghosh.github.io/resume-ai.pdf
+- Resume (Research / AI safety): https://itsme-aniketghosh.github.io/resume-safety.pdf
 
 ## Experience
 
