@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://itsme-aniketghosh.github.io/sitemap.xml
+Sitemap: https://itsme-aniketghosh.github.io/blog/sitemap-index.xml
