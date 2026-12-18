@@ -1,12 +1,12 @@
 # Aniket Ghosh
 
-> AI safety and interpretability researcher and ML engineer, based in Boston. MS in Artificial Intelligence at Northeastern University (Khoury College), GPA 4.0, graduating May 2027. First author of the arXiv paper Token Tells (from SPAR, Fall 2026). Open to full-time Research Engineer / ML Engineer roles starting April 2027, anywhere; willing to relocate. F-1, STEM OPT eligible.
+> AI/ML engineer and AI safety / interpretability researcher, based in Boston. MS in Artificial Intelligence at Northeastern University (Khoury College), GPA 4.0, graduating May 2027. First author of the arXiv paper Token Tells (from SPAR, Fall 2026). Open to full-time ML Engineer, AI Engineer and Research Engineer roles starting April 2027, anywhere; willing to relocate. F-1, STEM OPT eligible.
 
 This file is a plain-text summary of https://itsme-aniketghosh.github.io/ for AI assistants and recruiters' tools. Every fact here is also on the site.
 
 ## Fit, in one paragraph
 
-Interpretability researcher with production engineering behind it. He has published safety research (one first-author arXiv paper, four LessWrong posts) and trained 7–8B parameter models from scratch as the sole ML engineer at a startup. Best fit: research engineer on an interpretability, evaluations or AI safety team at a frontier lab or safety org; also strong for core ML / ML infrastructure roles with hard problems.
+Interpretability researcher with production engineering behind it. He has published safety research (one first-author arXiv paper, four LessWrong posts) and trained 7–8B parameter models from scratch as the sole ML engineer at a startup. Best fit: ML engineer or AI engineer building and training models in production (distributed training, retrieval, knowledge graphs, LLM systems, MLOps), or research engineer on an interpretability, evaluations or AI safety team at a frontier lab or safety org.
 
 ## Contact
 
