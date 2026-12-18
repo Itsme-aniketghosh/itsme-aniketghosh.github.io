@@ -1,0 +1,55 @@
+# Aniket Ghosh
+
+> AI safety and interpretability researcher and ML engineer, based in Boston. MS in Artificial Intelligence at Northeastern University (Khoury College), GPA 4.0, graduating May 2027. First author of the arXiv paper Token Tells (from SPAR, Fall 2026). Open to full-time Research Engineer / ML Engineer roles starting April 2027, anywhere; willing to relocate. F-1, STEM OPT eligible.
+
+This file is a plain-text summary of https://itsme-aniketghosh.github.io/ for AI assistants and recruiters' tools. Every fact here is also on the site.
+
+## Fit, in one paragraph
+
+Interpretability researcher with production engineering behind it. He has published safety research (one first-author arXiv paper, four LessWrong posts) and trained 7–8B parameter models from scratch as the sole ML engineer at a startup. Best fit: research engineer on an interpretability, evaluations or AI safety team at a frontier lab or safety org; also strong for core ML / ML infrastructure roles with hard problems.
+
+## Contact
+
+- Email: ghosh.anik@northeastern.edu
+- Site: https://itsme-aniketghosh.github.io/
+- LinkedIn: https://linkedin.com/in/aniketghosh-
+- GitHub: https://github.com/Itsme-aniketghosh
+- LessWrong: https://www.lesswrong.com/users/aniket-ghosh
+- Blog: https://itsme-aniketghosh.github.io/blog/
+- Resume (AI safety / research): https://itsme-aniketghosh.github.io/resume-safety.pdf
+- Resume (ML / AI engineering): https://itsme-aniketghosh.github.io/resume-ai.pdf
+
+## Experience
+
+- **Better Futures Fellowship, AI Safety Collab (European Network for AI Safety)** — Fellow, Jan–Mar 2027 (incoming). Selective 9-week programme: facilitated cohort, then a four-week project built on Forethought's Better Futures research.
+- **SPAR (Supervised Program for AI Research)** — Research Mentee, Interpretability, Sep–Dec 2026. Project: "A Diagnostic Panel of Ground-Truth Probes for Language Models", mentored by Mohamed Amine Merzouk (Mila, McGill) and Adam Oberman (McGill, Mila; research advisor at LawZero). Output: first-author arXiv paper Token Tells.
+- **Varosync, Inc.** (San Francisco, remote from Boston) — AI/ML Engineer, May–Aug 2026. Sole ML engineer, reporting to the CEO and CTO. Trained 7–8B parameter molecular embedding models from scratch on an 800M-molecule corpus across a multi-GPU Nebius cluster. Built a biomedical knowledge graph over millions of molecules and everything downstream: featurization, vector indexing, retrieval, the live query path. Caught the retrieval benchmark training on future outcomes in 123 of 133 cases and rebuilt the split (post-cutoff training evidence 21.8% → 0%). Shipped a modified version of his probe-guided quantization method into production. Awarded the Summer 2026 Research Fellowship (Varosync with NYCEDC's NYC AI Nexus).
+- **Northeastern University** — Graduate Teaching Assistant, Jan 2026–May 2027, 220 students over three terms: CS 5800 Algorithms with Prof. Luowen Qian (Fall 2026, Spring 2027, ~90 students each); graduate NLP with Prof. Amir Tahmasebi (Spring 2026, ~40 students, weekly PyTorch labs through transformers).
+- **AIDE (AI and Data Ethics Summer Program), Northeastern Ethics Institute** — Teaching Co-Lead, ML Lab, May–Aug 2026. Designed and led 12 hands-on sessions for a Sloan-funded cohort of philosophy PhD students, including sparse autoencoders, the logit lens and linear probing in nnsight and NDIF.
+- **CMATER Lab, Jadavpur University** — Researcher and Research Mentor, 2023–2025. Histopathology cell segmentation.
+- **North-Eastern Hill University** — Computer Vision Research Intern, 2023. Indian Sign Language dataset.
+
+## Research
+
+- **Token Tells: Prompt Tokens That Copy a Steering Vector Need Its Direction** — arXiv 2611.36832, Nov 2026, first author, with Merzouk and Oberman. https://arxiv.org/abs/2611.36832 — A behavior steered into one model passes to unmodified models through a few prompt tokens, across model families and partly into a model 10× larger (Qwen2.5-72B). The same tokens name a true trigger in 8 of 12 backdoored models.
+- **Truth Probes Follow the Persona, but the Answer Doesn't Use Them** — LessWrong, Nov 2026. https://www.lesswrong.com/posts/rzdZSGcinM4DEMaKG/truth-probes-follow-the-persona-but-the-answer-doesn-t-go-1
+- **Better Honeypots, Fewer Tries: Training an Optimizer to Make PPO Cheat** — LessWrong, Nov 2026. Learned optimizer finds reward-hacking levels in a median of 6 PPO runs (CMA-ES 17, GP-BO 46). https://www.lesswrong.com/posts/QDh99yfGc2WvyotcR/better-honeypots-fewer-tries-training-an-optimizer-to-make-2
+- **Function Vectors as a Model-Diffing Tool** — LessWrong, Aug 2026. 17 attention heads patched from a clean base model repair a misaligned fine-tune: safe answers 3/36 → 27/36 (ceiling 30), capability flat. https://www.lesswrong.com/posts/6iPEuEnguEtmtaqyJ/function-vectors-as-a-model-diffing-tool-17-heads-repair-a
+- **Linear Probes Tell You Where Quantization Will Hurt** — LessWrong, Jul 2026. 99–100% of full-precision accuracy at a 5-bit average vs 16–41% for uniform quantization. https://www.lesswrong.com/posts/oJJyYDgPD95jEfvQx/linear-probes-tell-you-where-quantization-will-hurt
+- **Intelligent Traffic Sign Detection System** — first author, Springer Proceedings in Information and Communication Technologies (AISC 2024), in press.
+- **Lightweight Hybrid DNN-GNN for Network Intrusion Detection** — IEEE Xplore, patent filed. https://ieeexplore.ieee.org/document/11518522/
+
+## Selected projects
+
+- **Meridian** — led a 6-person team to 3rd place at Northeastern's MLOps Innovation Expo (Dec 2026): a deployed multi-agent LLM system with a fact-checking guardrail and layered fallbacks.
+- MetaWalker (learned optimizers), Probe-Guided Quantization, Sufficient Cause Disambiguation (probe accuracy vs causal relevance on Llama-3-8B), Grokking and Fourier features, Biomedical KG link prediction. Code: https://github.com/Itsme-aniketghosh
+
+## Education and credentials
+
+- MS Artificial Intelligence, Northeastern University, Khoury College, Aug 2025–May 2027, GPA 4.0.
+- B.Tech CS & Business Systems, Institute of Engineering & Management, Kolkata, 2020–2024, ranked 2nd of 180+, Director's Award.
+- BlueDot Impact Technical AI Safety, certified July 2026.
+
+## Skills
+
+Mechanistic interpretability (linear probes, activation patching, steering vectors, function vectors, crosscoders, sparse autoencoders, nnsight, NDIF), LLM evaluations, reinforcement learning, distributed training, quantization, knowledge graphs, retrieval, MLOps, PyTorch, Python, AWS.
