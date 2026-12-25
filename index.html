@@ -1164,16 +1164,15 @@
     .hero-marquee-track {
       display: flex;
       width: max-content;
-      /* WCAG 2.2.2: drifts once and settles within 5 s instead of looping forever */
-      animation: marquee-left 4.6s cubic-bezier(0, 0, 0.58, 1) forwards;
-      will-change: transform;
+      /* WCAG 2.2.2: drifts in once and settles within 5 s, on the first word, instead of looping forever */
+      animation: marquee-left 4.6s cubic-bezier(0, 0, 0.58, 1) both;
     }
     .hero-marquee-wrap:hover .hero-marquee-track {
       animation-play-state: paused;
     }
     @keyframes marquee-left {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-6%); }
+      from { transform: translateX(6%); }
+      to   { transform: none; }
     }
     .hero-marquee-item {
       font-family: var(--mono);
@@ -3843,7 +3842,7 @@
       .hero-desc, .hero-ctas, .hero-socials, .hero-scroll,
       .hero-blast-below .hero-desc, .hero-blast-below .hero-ctas,
       .hero-blast-below .hero-socials, .hero-blast-below .hero-scroll { animation: none; opacity: 1; transform: none; }
-      .hero-marquee-track          { animation-play-state: paused; }
+      .hero-marquee-track          { animation: none; }
       .hero-scroll-line            { animation: none; }
       /* Decorative pulses */
       .avail-dot                   { animation: none; opacity: 1; }
