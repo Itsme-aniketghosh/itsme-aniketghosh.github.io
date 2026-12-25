@@ -750,7 +750,7 @@
       background: transparent;
       border-bottom: 1px solid transparent;
       transition: background 0.3s ease, border-color 0.3s ease;
-      animation: nav-drop 0.55s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both;
+      animation: nav-drop 0.55s cubic-bezier(0.16, 1, 0.3, 1) var(--intro, 0.45s) both;
     }
     @keyframes nav-drop {
       from { transform: translateY(-100%); opacity: 0; }
@@ -853,7 +853,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: rgb(var(--text-rgb) / 0.15);
+      background: rgb(12 12 12 / 0.14); /* --bg tint: a cream overlay on a cream button is invisible */
       transform: translateX(-101%);
       transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       z-index: -1;
@@ -971,11 +971,11 @@
     .rh-pick:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
     .rh-pick-k { font-family: var(--display); font-weight: 700; font-size: clamp(1.3rem, 3vw, 1.6rem); letter-spacing: -0.01em; }
     .rh-pick-d { font-size: 0.86rem; color: var(--muted); line-height: 1.45; }
-    .rh-pick-role { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); opacity: 0.85; }
+    .rh-pick-role { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); opacity: 0.85; }
     .rh-pick-go {
       margin-top: auto; padding-top: 0.95rem;
       display: inline-flex; align-items: center; gap: 0.4rem;
-      font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+      font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
       color: var(--muted); transition: color 0.25s;
     }
     .rh-pick-go svg { transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); }
@@ -1164,7 +1164,8 @@
     .hero-marquee-track {
       display: flex;
       width: max-content;
-      animation: marquee-left 22s linear infinite;
+      /* WCAG 2.2.2: drifts once and settles within 5 s instead of looping forever */
+      animation: marquee-left 4.6s cubic-bezier(0, 0, 0.58, 1) forwards;
       will-change: transform;
     }
     .hero-marquee-wrap:hover .hero-marquee-track {
@@ -1172,7 +1173,7 @@
     }
     @keyframes marquee-left {
       from { transform: translateX(0); }
-      to   { transform: translateX(-50%); }
+      to   { transform: translateX(-6%); }
     }
     .hero-marquee-item {
       font-family: var(--mono);
@@ -1231,12 +1232,13 @@
     .hero-socials a:hover { color: var(--text); transform: translateY(-2px); }
 
     /* ── AOE blast — hero entrance sequence (post-loader) ─────────────────
+       --intro = when the loader starts to clear (JS sets 0s when it is skipped).
        Name is ground zero. Elements above rise from above (blast-up).
        Elements below push down from below (blast-down).
        Delay = distance from name epicenter.
     ──────────────────────────────────────────────────────────────────────── */
-    .hero-tag          { animation: blast-up   0.65s cubic-bezier(0.16, 1, 0.3, 1) 1.10s both; }
-    .hero-marquee-wrap { animation: blast-down 0.65s cubic-bezier(0.16, 1, 0.3, 1) 1.25s both; }
+    .hero-tag          { animation: blast-up   0.65s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--intro, 0.45s) + 0.05s) both; }
+    .hero-marquee-wrap { animation: blast-down 0.65s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--intro, 0.45s) + 0.2s) both; }
     /* Hidden until JS adds .hero-blast-below after name settles — delays are
        relative to impact(), not page-load, so timing is device-independent */
     .hero-desc, .hero-ctas, .hero-socials, .hero-scroll { opacity: 0; transform: translateY(22px); }
@@ -1272,7 +1274,7 @@
     .curr-meta .eyebrow { margin-bottom: 0; }
     .curr-clock {
       font-family: var(--mono);
-      font-size: 0.65rem;
+      font-size: 0.7rem;
       letter-spacing: 0.1em;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
@@ -1343,7 +1345,7 @@
     }
     .cl-tag {
       font-family: var(--mono);
-      font-size: 0.58rem;
+      font-size: 0.7rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       border: 1px solid var(--border);
@@ -1490,7 +1492,7 @@
       gap: 0.5rem;
       color: var(--muted);
       font-family: var(--mono);
-      font-size: 0.65rem;
+      font-size: 0.7rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
     }
@@ -1527,7 +1529,7 @@
       align-items: center;
       gap: 0.5rem;
       font-family: var(--mono);
-      font-size: 0.62rem;
+      font-size: 0.7rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
@@ -1556,7 +1558,7 @@
     }
     .dt-name {
       font-family: var(--mono);
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       letter-spacing: 0.06em;
       color: var(--muted);
       white-space: nowrap;
@@ -1596,7 +1598,7 @@
     /* Live badge on bento cells */
     .live-badge {
       font-family: var(--mono);
-      font-size: 0.58rem;
+      font-size: 0.7rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       border: 1px solid var(--text);
@@ -1759,7 +1761,7 @@
     .story-ch:first-child { border-top: 0; padding-top: 0; }
     .story-when {
       font-family: var(--mono);
-      font-size: 0.66rem;
+      font-size: 0.7rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
@@ -1850,7 +1852,7 @@
     .flow-tag {
       display: block;
       font-family: var(--mono);
-      font-size: 0.66rem;
+      font-size: 0.7rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
@@ -1892,7 +1894,7 @@
       align-items: center;
       gap: 0.35rem;
       font-family: var(--mono);
-      font-size: 0.58rem;
+      font-size: 0.7rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--bg);
@@ -1942,7 +1944,7 @@
 
     .skill-cat-label {
       font-family: var(--mono);
-      font-size: 0.62rem;
+      font-size: 0.7rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--text);
@@ -2002,7 +2004,7 @@
     }
     .pm-source {
       font-family: var(--mono);
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text);
@@ -2036,7 +2038,6 @@
     }
     .pm-source:focus-visible { outline: 1px solid var(--text); outline-offset: 2px; }
     .pm-count {
-      font-size: 0.62em;
       margin-left: 0.45em;
       opacity: 0.55;
       letter-spacing: 0;
@@ -2066,7 +2067,7 @@
     }
     .pm-ctx.empty { opacity: 0.5; }
     .pm-ctx-badge {
-      font-size: 0.58rem;
+      font-size: 0.7rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--text);
@@ -2092,7 +2093,7 @@
         flex-wrap: wrap;
         align-items: flex-start;
         gap: 0.4rem 0.5rem;
-        font-size: 0.64rem;
+        font-size: 0.7rem;
       }
       .pm-ctx-text { min-width: 0; }
     }
@@ -2138,7 +2139,7 @@
 
     .timeline-num {
       font-family: var(--mono);
-      font-size: 0.65rem;
+      font-size: 0.7rem;
       letter-spacing: 0.08em;
       color: var(--muted);
       padding-top: 0.3rem;
@@ -2185,7 +2186,7 @@
     }
     .now-badge {
       font-family: var(--mono);
-      font-size: 0.6rem;
+      font-size: 0.7rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       background: rgba(105, 213, 140, 0.08);
@@ -2230,7 +2231,7 @@
     }
     .tag {
       font-family: var(--mono);
-      font-size: 0.65rem;
+      font-size: 0.7rem;
       letter-spacing: 0.06em;
       color: var(--muted);
       border: 1px solid var(--border);
@@ -2565,7 +2566,7 @@
     .edu-stamp-cap {
       display: block;
       font-family: var(--mono);
-      font-size: 0.58rem;
+      font-size: 0.7rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
@@ -2655,7 +2656,7 @@
       bottom: 1rem;
       right: 1rem;
       font-family: var(--mono);
-      font-size: 0.62rem;
+      font-size: 0.7rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       background: var(--bg);
@@ -2697,7 +2698,7 @@
     }
     .proj-num {
       font-family: var(--mono);
-      font-size: 0.65rem;
+      font-size: 0.7rem;
       letter-spacing: 0.08em;
       color: var(--muted);
       transition: color 0.25s ease;
@@ -2734,7 +2735,7 @@
     .bento-cell.span-3 .proj-name { font-size: 1.5rem; }
     .proj-ctx {
       font-family: var(--mono);
-      font-size: 0.65rem;
+      font-size: 0.7rem;
       letter-spacing: 0.06em;
       color: var(--muted);
       margin-bottom: 0.75rem;
@@ -2758,7 +2759,7 @@
     .proj-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
     .proj-tag {
       font-family: var(--mono);
-      font-size: 0.6rem;
+      font-size: 0.7rem;
       letter-spacing: 0.04em;
       color: var(--muted);
       border: 1px solid var(--border);
@@ -2767,7 +2768,7 @@
     }
     .proj-metric {
       font-family: var(--mono);
-      font-size: 0.65rem;
+      font-size: 0.7rem;
       color: var(--muted);
       white-space: nowrap;
       transition: color 0.25s ease;
@@ -2812,7 +2813,7 @@
     .feature-media { background: #0c0c12; display: flex; flex-direction: column; justify-content: center; }
     .feature-media video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
     .feature-media figcaption {
-      font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.06em; line-height: 1.6;
+      font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; line-height: 1.6;
       color: var(--muted); padding: 0.9rem 1.25rem; display: grid; gap: 0.6rem; justify-items: start;
     }
     .feature-media figcaption a { text-decoration: underline; text-underline-offset: 2px; }
@@ -2825,11 +2826,11 @@
     .feature-play[hidden] { display: none; }
     .feature-body { background: var(--surface); padding: 2.25rem; display: flex; flex-direction: column; gap: 0.9rem; }
     .feature-eyebrow {
-      font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
+      font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
       color: var(--bg); background: var(--text); align-self: flex-start; padding: 0.2rem 0.55rem;
     }
     .feature-name { font-family: var(--display); font-size: 2rem; font-weight: 700; line-height: 1.1; color: var(--text); }
-    .feature-ctx { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.05em; color: var(--muted); }
+    .feature-ctx { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.05em; color: var(--muted); }
     .feature-lede { font-size: 0.95rem; line-height: 1.65; color: var(--text); }
     .feature-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
     .feature-points li { font-size: 0.84rem; line-height: 1.6; color: var(--muted); padding-left: 1rem; position: relative; }
@@ -2838,10 +2839,10 @@
     .feature-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); margin: 0.4rem 0 0; }
     .feature-stats div { background: var(--surface); padding: 0.7rem 0.75rem; }
     .feature-stats dt { font-family: var(--display); font-size: 1.15rem; font-weight: 700; color: var(--text); }
-    .feature-stats dd { margin: 0.15rem 0 0; font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.04em; color: var(--muted); }
+    .feature-stats dd { margin: 0.15rem 0 0; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; color: var(--muted); }
     .feature-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: auto; padding-top: 0.4rem; }
     .feature-links a {
-      font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; color: var(--text);
+      font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; color: var(--text);
       border-bottom: 1px solid rgb(var(--text-rgb) / 0.3); padding-bottom: 2px; transition: border-color 0.2s ease;
     }
     .feature-links a:hover, .feature-links a:focus-visible { border-color: var(--text); }
@@ -2877,7 +2878,7 @@
     .research-status {
       display: inline-block;
       font-family: var(--mono);
-      font-size: 0.62rem;
+      font-size: 0.7rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 0.2rem 0.65rem;
@@ -2944,7 +2945,7 @@
     .cert-card:hover { background: var(--bg); }
     .cert-category {
       font-family: var(--mono);
-      font-size: 0.65rem;
+      font-size: 0.7rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
@@ -3000,7 +3001,7 @@
       display: inline-flex; align-items: center; gap: 0.4rem;
       background: var(--text); color: var(--bg);
       font-family: var(--mono);
-      font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase;
+      font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
       font-weight: 600;
       padding: 0.3rem 0.6rem; border-radius: 2px;
     }
@@ -3012,7 +3013,7 @@
     }
     .cf-eyebrow {
       font-family: var(--mono);
-      font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+      font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
       color: var(--muted);
     }
     .cert-featured:hover .cf-eyebrow { color: var(--bg); opacity: 0.6; }
@@ -3294,7 +3295,7 @@
       justify-content: center;
       pointer-events: none;
     }
-    .loader.exit { animation: l-out 0.55s cubic-bezier(0.4,0,0.2,1) forwards; }
+    .loader.exit { animation: l-out 0.25s cubic-bezier(0.4,0,0.2,1) forwards; }
     @keyframes l-out { to { opacity: 0; visibility: hidden; } }
 
     .loader-name {
@@ -3307,7 +3308,7 @@
       margin-bottom: 1.5rem;
       opacity: 0;
       transform: translateY(18px);
-      animation: l-up 0.55s cubic-bezier(0.22,1,0.36,1) 0.1s forwards;
+      animation: l-up 0.35s cubic-bezier(0.22,1,0.36,1) 0.05s forwards;
     }
     @keyframes l-up { to { opacity: 1; transform: none; } }
 
@@ -3322,7 +3323,7 @@
       height: 100%;
       width: 0%;
       background: var(--text);
-      transition: width 0.72s cubic-bezier(0.22,1,0.36,1);
+      transition: width 0.4s cubic-bezier(0.22,1,0.36,1);
     }
 
     /* ════════════════════════════════════
@@ -3365,7 +3366,7 @@
     }
     .sp-label {
       font-family: var(--mono);
-      font-size: 0.5rem;
+      font-size: 0.7rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--muted);
@@ -3433,7 +3434,7 @@
          10px on phones — nudge them up for legibility without disturbing the
          desktop editorial sizing */
       .proj-ctx { font-size: 0.72rem; }
-      .proj-tag { font-size: 0.68rem; }
+      .proj-tag { font-size: 0.7rem; }
 
       .certs-grid { grid-template-columns: 1fr; }
 
@@ -3921,6 +3922,15 @@
     .contact-links-row a.lit { color: #dcc299; }
     .contact-links-row a.lit::after { width: 100%; background: currentColor; }
   </style>
+  <!-- Without JS nothing removes the loader or adds .in-view / .name-revealed / .hero-blast-below -->
+  <noscript><style>
+    .loader { display: none; }
+    .reveal, .reveal-stagger > *, .about-lead > *, .skill-pill, .skill-cat-label, .timeline-entry .tags .tag,
+    .edu-manifest .mf-lead, .edu-manifest .mf, .edu-manifest .mf-kicker, .edu-points li, .edu-stamp,
+    .nw-inner, .hero-desc, .hero-ctas, .hero-socials, .hero-scroll {
+      opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important;
+    }
+  </style></noscript>
 </head>
 
 <body>
@@ -5456,15 +5466,29 @@
 
   <script>
     /* ═══════ 0. LOADER ═══════ */
+    // ms until the loader starts to clear; the hero entrance timers key off it (CSS reads --intro)
+    var INTRO_MS = 450;
     ;(function initLoader() {
       const loader = document.getElementById('loader');
       const fill   = document.getElementById('loaderFill');
       if (!loader) return;
+      // Skip it for reduced motion and for repeat visits in this tab
+      let skip = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try {
+        skip = skip || sessionStorage.getItem('ag-loader-seen') === '1';
+        sessionStorage.setItem('ag-loader-seen', '1');
+      } catch (e) { /* storage blocked: show it */ }
+      if (skip) {
+        INTRO_MS = 0;
+        document.documentElement.style.setProperty('--intro', '0s');
+        loader.remove();
+        return;
+      }
       requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = '100%'; }));
       setTimeout(() => {
         loader.classList.add('exit');
         loader.addEventListener('animationend', () => loader.remove(), { once: true });
-      }, 1050);
+      }, INTRO_MS);
     })();
 
     /* ═══════ 2. CHAR SPLIT ═══════ */
@@ -6244,7 +6268,7 @@
   const SHAKE_THRESH = 6;   // px/frame avg tip speed considered "too much"
   const SHAKE_ONSET  = 180; // ~3 s at 60 fps before overdamp kicks in
 
-  // ── Hide card immediately — loader covers the ~1.7 s gap ─────
+  // ── Hide card immediately until the drop starts ──────────────
   if (!staticCard) tiltWrap.style.transform = 'translateY(-150vh)';
 
   // ── Rope init (call with natural position in place) ───────────
@@ -6334,7 +6358,7 @@
     tiltWrap.style.transform =
       `translateY(${dropOffY.toFixed(0)}px) rotateZ(${dropTilt.toFixed(1)}deg)`;
     phase = 'falling';
-  }, 1700);
+  }, INTRO_MS + 650);
 
   // ── Free-fall step ────────────────────────────────────────────
   function stepFall() {
@@ -6680,7 +6704,7 @@
 
     // impact() (skipped on this path) is what normally un-masks the hero name
     // and fans in the copy below it. Trigger that reveal here, timed just after
-    // the loader clears (~1.05s) and in step with the tag / marquee blast —
+    // the loader clears (INTRO_MS) and in step with the tag / marquee blast —
     // otherwise the name stays hidden behind its mask and .hero-desc /
     // .hero-ctas / .hero-socials stay stuck at opacity 0 on mobile.
     (function revealHero() {
@@ -6691,8 +6715,8 @@
         if (heroEl) heroEl.classList.add('hero-blast-below');
         return;
       }
-      setTimeout(() => { if (nm) nm.classList.add('name-revealed'); }, 1100);
-      setTimeout(() => { if (heroEl) heroEl.classList.add('hero-blast-below'); }, 1300);
+      setTimeout(() => { if (nm) nm.classList.add('name-revealed'); }, INTRO_MS + 50);
+      setTimeout(() => { if (heroEl) heroEl.classList.add('hero-blast-below'); }, INTRO_MS + 250);
     })();
 
     // Rope SVG is position:fixed while the card scrolls with the page,
