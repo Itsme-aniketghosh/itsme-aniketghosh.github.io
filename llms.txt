@@ -6,7 +6,7 @@ This file is a plain-text summary of https://itsme-aniketghosh.github.io/ for AI
 
 ## Fit, in one paragraph
 
-Interpretability researcher with production engineering behind it. He has published safety research (one first-author arXiv paper, four LessWrong posts) and trained 7–8B parameter models from scratch as the sole ML engineer at a startup. Best fit: ML engineer or AI engineer building and training models in production (distributed training, retrieval, knowledge graphs, LLM systems, MLOps), or research engineer on an interpretability, evaluations or AI safety team at a frontier lab or safety org.
+Interpretability researcher with production engineering behind it. He has published safety research (one first-author arXiv paper, five LessWrong posts) and trained 7–8B parameter models from scratch as the sole ML engineer at a startup. Best fit: ML engineer or AI engineer building and training models in production (distributed training, retrieval, knowledge graphs, LLM systems, MLOps), or research engineer on an interpretability, evaluations or AI safety team at a frontier lab or safety org.
 
 ## Contact
 
@@ -15,6 +15,8 @@ Interpretability researcher with production engineering behind it. He has publis
 - LinkedIn: https://linkedin.com/in/aniketghosh-
 - GitHub: https://github.com/Itsme-aniketghosh
 - LessWrong: https://www.lesswrong.com/users/aniket-ghosh
+- Google Scholar: https://scholar.google.com/citations?user=4GOWFZoAAAAJ
+- alphaXiv: https://www.alphaxiv.org/@aniket-ghosh
 - Blog: https://itsme-aniketghosh.github.io/blog/
 - Resume (ML Engineer): https://itsme-aniketghosh.github.io/resume.pdf
 - Resume (AI Engineer): https://itsme-aniketghosh.github.io/resume-ai.pdf
@@ -33,6 +35,7 @@ Interpretability researcher with production engineering behind it. He has publis
 ## Research
 
 - **Token Tells: Prompt Tokens That Copy a Steering Vector Need Its Direction** — arXiv 2611.36832, Nov 2026, first author, with Merzouk and Oberman. https://arxiv.org/abs/2611.36832 — A behavior steered into one model passes to unmodified models through a few prompt tokens, across model families and partly into a model 10× larger (Qwen2.5-72B). The same tokens name a true trigger in 8 of 12 backdoored models.
+- **Tracing Sycophancy Through Post-Training: A Mechanistic Investigation of SFT, DPO and RL** — LessWrong, Dec 2026. Across OLMo 2, OLMo 3, Tülu 3 and SmolLM3 checkpoints (3B–32B), OLMo 3 7B drops a correct answer after an upset user pushes back ~75% of the time after SFT and ~40% after DPO; RL changes nothing. Pre-DPO weights in layers 8–15 bring most failures back; the band sits 1/4–1/2 deep at 7B, 13B and 32B. Exploratory; two AI judges plus 140 hand labels. https://www.lesswrong.com/posts/z5LBzeyfpz8TEeb3q/tracing-sycophancy-through-post-training-a-mechanistic — code: https://github.com/Itsme-aniketghosh/afterthought
 - **Truth Probes Follow the Persona, but the Answer Doesn't Use Them** — LessWrong, Nov 2026. https://www.lesswrong.com/posts/rzdZSGcinM4DEMaKG/truth-probes-follow-the-persona-but-the-answer-doesn-t-go-1
 - **Better Honeypots, Fewer Tries: Training an Optimizer to Make PPO Cheat** — LessWrong, Nov 2026. Learned optimizer finds reward-hacking levels in a median of 6 PPO runs (CMA-ES 17, GP-BO 46). https://www.lesswrong.com/posts/QDh99yfGc2WvyotcR/better-honeypots-fewer-tries-training-an-optimizer-to-make-2
 - **Function Vectors as a Model-Diffing Tool** — LessWrong, Aug 2026. 17 attention heads patched from a clean base model repair a misaligned fine-tune: safe answers 3/36 → 27/36 (ceiling 30), capability flat. https://www.lesswrong.com/posts/6iPEuEnguEtmtaqyJ/function-vectors-as-a-model-diffing-tool-17-heads-repair-a
@@ -50,6 +53,10 @@ Interpretability researcher with production engineering behind it. He has publis
 - MS Artificial Intelligence, Northeastern University, Khoury College, Aug 2025–May 2027, GPA 4.0.
 - B.Tech CS & Business Systems, Institute of Engineering & Management, Kolkata, 2020–2024, ranked 2nd of 180+, Director's Award.
 - BlueDot Impact Technical AI Safety, certified July 2026.
+- Member, MIT AI Alignment (MAIA), https://mitaialignment.org/, and NU AI Safety (Northeastern's AI safety club), https://nuaisafety.com/.
+- AI safety reading groups: RESI (Institute for Responsible Superintelligence), https://resi.org/; Mila AI safety reading group, https://mamerzouk.github.io/ai-safety-rg/; MAIA's Doing Good in the Age of AGI (Fall 2026).
+- NDIF Looped Lens Challenge: 36th of ~195 in phase one.
+- Graduate Student Senator, Northeastern Graduate Student Government.
 
 ## Skills
 
