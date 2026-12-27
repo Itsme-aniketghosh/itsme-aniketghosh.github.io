@@ -7273,8 +7273,9 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
          sit    on the top edge, legs dangling over the letters; hops to a new spot now and then
          hang   by its hands from the baseline, swinging; moves hand over hand
          lean   against the end of the word, arms folded on the last letter, legs crossed
-       Two of them belong to the resume links and may also hop over to the other link; those two
-       arrive after the caped flyer lands. They never take clicks; those reach the page underneath. */
+         present  (the resume pair) stand beside their resume link, pointing down at it, waving now
+                and then; one at the start of the first link, one at the end of the last. They arrive
+                after the caped flyer lands. They never take clicks; those reach the page underneath. */
     const MINI_W = 50, MINI_VB = [-.6, -.05, 1.2, 1.25];
     const MINI_UNIT = MINI_W / MINI_VB[2], HIP_FRAC = (MINI_VB[3] + MINI_VB[1] - HIP[1]) / MINI_VB[3];
     const SVGNS = 'http://www.w3.org/2000/svg';
@@ -7298,7 +7299,7 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
       return {
         hi: 0, pos: 0, move: null, nextMove: 0, state: 'idle', t0: 0, landT: 0, hover: false, rel: [0, 0],
         pose: { ...REST }, vel: Object.fromEntries(KEYS.map(key => [key, 0])), el: null, lines: [], head: null,
-        seed: rnd(0, 10), ...o, home: { hi: o.hi || 0, pos: o.pos || 0 },
+        seed: rnd(0, 10), ...o,
       };
     }
     const host = m => m.hosts[m.hi];
@@ -7307,7 +7308,7 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
     const linkRow = document.querySelector('.contact-links-row');
     const resumeHosts = resumeLinks.map(linkHost);
     const minis = resumeLinks.map((a, k) => makeFigure({
-      group: 'resume', hosts: resumeHosts, hi: k, pos: k === 0 ? 0 : 1, mode: k === 0 ? 'stand' : 'hang', container: linkRow,
+      group: 'resume', hosts: resumeHosts, hi: k, mode: 'present', flip: k === 0, container: linkRow,
     }));
     minis.forEach(m => resumeLinks.forEach(link => {
       const on = v => () => { if (link === host(m).el) m.hover = v; };
@@ -7361,6 +7362,7 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
         case 'stand': return [along(10), top - 2 - HIP[1] * MINI_UNIT];
         case 'sit':   return [along(14), top + 3];
         case 'lean':  return [r.right + 15, base - HIP[1] * MINI_UNIT];
+        case 'present': return [m.flip ? r.left - 15 : r.right + 15, base - HIP[1] * MINI_UNIT];
         default:      return [along(22), base];
       }
     }
@@ -7390,26 +7392,6 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
           T.gL1 = -.06 + legs; T.gR1 = .06 + legs; T.gL2 = .45; T.gR2 = -.45 + .1;
           T.head = dir * .12;
         }
-        return T;
-      }
-      if (m.move && m.move.crawl) {
-        // Belly crawl: body flat along the words toward where it's going, head up, arms reaching
-        // ahead and pulling in turn, legs trailing. The hip drops (see CRAWL_DROP) to stay low.
-        const dir = Math.sign(m.move.to[0] - m.move.from[0]) || 1;
-        const ph = u * m.move.steps * Math.PI * 2, s = Math.sin(ph);
-        T.lean = dir * 1.5; T.head = -dir * .6;
-        T.aL1 = dir * (1.15 + .35 * s); T.aL2 = dir * (.5 - .4 * s);
-        T.aR1 = dir * (1.15 - .35 * s); T.aR2 = dir * (.5 + .4 * s);
-        T.gL1 = -dir * (1.45 - .12 * s); T.gL2 = 0; T.gR1 = -dir * (1.45 + .12 * s); T.gR2 = 0;
-        return T;
-      }
-      if (m.lowRest && !m.move && m.mode === 'stand') {
-        // Lying on the link where there's no headroom: on its belly facing the label, chin propped
-        // on its hands, feet kicking up behind. Kept low by the same CRAWL_DROP.
-        const dir = m.pos < .5 ? 1 : -1, k = Math.sin(t * 2.6);
-        T.lean = dir * 1.5; T.head = -dir * .75;
-        T.aL1 = dir * 2.3; T.aL2 = dir * .9; T.aR1 = dir * 2.4; T.aR2 = dir * .8;
-        T.gL1 = -dir * 1.5; T.gL2 = dir * (1.1 + .35 * k); T.gR1 = -dir * 1.45; T.gR2 = dir * (1.1 - .35 * k);
         return T;
       }
       if (m.move && m.move.walk) {
@@ -7445,12 +7427,20 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
         if (waving) wave();
         return T;
       }
-      // stand
-      if (m.group === 'resume') {
-        if (m.pos < .5) { T.aR1 = 1.85 + .08 * Math.sin(t * 5); T.aR2 = -.05; T.aL1 = -.55; T.aL2 = 1.9; T.head = .12 + .08 * Math.sin(t * 1.6); T.lean = .05; }
-        else { T.aL1 = -1.85 - .08 * Math.sin(t * 5); T.aL2 = .05; T.aR1 = .55; T.aR2 = -1.9; T.head = -.12 - .08 * Math.sin(t * 1.6); T.lean = -.05; }
-        return T;
+      if (m.mode === 'present') {
+        // Built standing to the right of its link: the near hand points down at the label, the
+        // other rests on the hip and now and then waves at the visitor. `flip` mirrors it for the
+        // figure on the link's left.
+        T.lean = -.06; T.head = -.2 + .06 * Math.sin(tt * .8);
+        T.aL1 = -1.1 + .05 * Math.sin(tt * 2); T.aL2 = -.1; T.aR1 = .55; T.aR2 = -1.9;
+        T.gL1 = -.14; T.gR1 = .1;
+        if (waving) { wave(); T.head = -.08; }
+        if (!m.flip) return T;
+        const M = { ...T, lean: -T.lean, head: -T.head };
+        for (const [a, b] of [['aL1', 'aR1'], ['aL2', 'aR2'], ['gL1', 'gR1'], ['gL2', 'gR2']]) { M[a] = -T[b]; M[b] = -T[a]; }
+        return M;
       }
+      // stand
       // on a heading: hands on hips, looking around
       T.aL1 = -.55; T.aL2 = 1.9; T.aR1 = .55; T.aR2 = -1.9;
       T.head = .18 * Math.sin(tt * .7);
@@ -7458,7 +7448,7 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
       return T;
     }
 
-    // Wander to a new spot (resume figures sometimes cross to the other link). Leaners stay put.
+    // Wander to a new spot along the words. Leaners and the resume pair stay put.
     function clearBelow(m) {
       const [x, y] = miniLanding(m);
       for (const dy of [22, 34, 46]) {
@@ -7467,29 +7457,8 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
       }
       return true;
     }
-    // The links row has a note close above it, so the resume stander only stands up where nothing is
-    // over its head; elsewhere it lies down on the link instead (see the 'lie' rest in miniPose).
-    function clearAbove(m) {
-      const H = host(m), r = H.rect(), x = miniLanding(m)[0], top = H.top(r);
-      const dir = m.pos < .5 ? 1 : -1;   // it points along the label, so the arm reaches that way
-      for (const dx of [-16, 0, 16, 36 * dir]) for (const dy of [8, 22, 38]) {
-        const el = document.elementFromPoint(x + dx, top - dy);
-        if (el && !linkRow.contains(el) && el.closest('a, p, li, h1, h2, h3, button, span')) return false;
-      }
-      return true;
-    }
-    // Try spots on its own link, then the other, for one with headroom; returns whether it found one.
-    function findHeadroom(m) {
-      const order = [m.hi, ...m.hosts.map((_, i) => i).filter(i => i !== m.hi)];
-      for (const hi of order) {
-        m.hi = hi;
-        for (let i = 0; i < 8; i++) { m.pos = i === 0 ? m.pos : rnd(0, 1); if (clearAbove(m)) return true; }
-      }
-      m.hi = order[0];
-      return false;
-    }
     function wander(m, now) {
-      if (m.mode === 'lean') { m.nextMove = now + 1e9; return; }
+      if (m.mode === 'lean' || m.mode === 'present') { m.nextMove = now + 1e9; return; }
       const c = m.container.getBoundingClientRect(), from = m.rel.slice(), hiBefore = m.hi, posBefore = m.pos;
       if (m.hosts.length > 1 && Math.random() < .5) { m.hi = (m.hi + 1) % m.hosts.length; m.pos = rnd(.1, .9); }
       else { let p; do p = rnd(0, 1); while (Math.abs(p - m.pos) < .3); m.pos = p; }
@@ -7498,18 +7467,15 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
         for (let i = 0; i < 10 && !clearBelow(m); i++) m.pos = rnd(0, 1);
         if (!clearBelow(m)) { m.hi = hiBefore; m.pos = posBefore; m.nextMove = now + 3000; return; }
       }
-      const lowAlong = m.group === 'resume' && m.mode === 'stand';
-      if (lowAlong) m.lowRest = !findHeadroom(m);
       m.hover = false;
       const [x, y] = miniLanding(m), to = [x - c.left, y - c.top];
       if (m.group === 'resume') updateLit();
       if (placed()) { m.rel = to; m.landT = now; kick(); return; }
       const dist = Math.abs(to[0] - from[0]);
-      const walk = m.mode === 'stand' && (m.hi === hiBefore || lowAlong);
+      const walk = m.mode === 'stand' && m.hi === hiBefore;
       const hang = m.mode === 'hang';
       m.move = {
         from, to, t0: now, walk, hop: 30 + dist * .12,
-        crawl: lowAlong,   // flat enough to pass under the text above the links, even between links
         steps: hang ? Math.max(2, Math.round(dist / 24)) : Math.max(2, Math.round(dist / 14)),
         dur: hang ? Math.max(2, Math.round(dist / 24)) * .6 : walk ? Math.max(.7, dist / 45) : .45 + dist / 500,
       };
@@ -7527,7 +7493,6 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
     }
     function arrive(m, now) {
       if (m.mode === 'hang') for (let i = 0; i < 10 && !clearBelow(m); i++) m.pos = rnd(0, 1);
-      if (m.group === 'resume' && m.mode === 'stand') m.lowRest = !findHeadroom(m);
       if (placed()) { makeMini(m); document.body.appendChild(m.el); perch(m, now); m.pose = miniPose(m, 0); drawMini(m); placeMini(m, m.rel[0], m.rel[1], 0); }
       else walkIn(m, now);
     }
@@ -7537,7 +7502,7 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
       const c = m.container.getBoundingClientRect(), from = m.rel.slice(), dest = [to[0] - c.left, to[1] - c.top];
       const dist = Math.abs(dest[0] - from[0]), hang = m.mode === 'hang' && !o.settle;
       m.move = {
-        from, to: dest, t0: now, walk: !!o.walk, crawl: !!o.crawl, settle: !!o.settle, jump: !!o.jump, hop: o.hop != null ? o.hop : 30 + dist * .12,
+        from, to: dest, t0: now, walk: !!o.walk, settle: !!o.settle, jump: !!o.jump, hop: o.hop != null ? o.hop : 30 + dist * .12,
         steps: hang ? Math.max(2, Math.round(dist / 24)) : Math.max(2, Math.round(dist / (o.stride || 14))),
         dur: o.dur || (o.settle ? .45 : hang ? Math.max(2, Math.round(dist / 24)) * .6
           : o.walk ? Math.max(.7, dist / (o.speed || 45)) : .45 + dist / 500),
@@ -7550,9 +7515,9 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
        Heading figures: the door stands on the baseline a little past the end of the word. The
        figure walks to the end of the word and takes up its habit: a leaner stops there; a stander or
        sitter hops up onto the letters and walks to its spot (a sitter then sits down).
-       Resume stander: once the flyer points at the links, a door opens just past the end of the
-       links row, and the figure walks along the tops of the link words to its resume link.
-       Hangers (heading or resume) always come from below: their door stands on a lower floor under
+       Resume pair: once the flyer points at the links, a door opens right where each one stands,
+       in the gap beside its link, and the figure steps out of it.
+       Hangers always come from below: their door stands on a lower floor under
        the words, they walk underneath to their spot and jump up to catch the baseline. */
     const HAND_Y = rig(HANG, MINI_OPTS).hnL[1];
     const DOOR_W = 34, DOOR_H = 62;
@@ -7586,17 +7551,11 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
       const spotAs = (mode, pos) => {   // where the anchor would be in `mode` at `pos` along the words
         const md = m.mode, p = m.pos; m.mode = mode; m.pos = pos; const xy = miniLanding(m); m.mode = md; m.pos = p; return xy;
       };
-      // The floor the figure walks on (its feet): below the words for a hanger, along the tops of the
-      // link words for the resume stander, the baseline for the others.
-      const floor = g => habit === 'hang' ? g.base + HAND_Y * U + 18 : resume ? g.top - 2 : g.base;
+      // The floor the figure walks on (its feet): below the words for a hanger, the baseline for the others.
+      const floor = g => habit === 'hang' ? g.base + HAND_Y * U + 18 : g.base;
       const g0 = geo(), c = m.container.getBoundingClientRect();
-      let doorX;
-      if (resume) {
-        // just past the end of the line of links this resume link sits on (the row can wrap)
-        const line = Array.from(linkRow.querySelectorAll('a')).map(a => a.getBoundingClientRect())
-          .filter(b => Math.abs(b.top - g0.r.top) < 4);
-        doorX = m.home.hi === 0 ? Math.min(...line.map(b => b.left)) - 32 : Math.max(...line.map(b => b.right)) + 32;
-      } else doorX = Math.min(g0.r.right + 100, c.right - DOOR_W);
+      // the links row has no room to walk in without crossing other labels, so its door is the spot itself
+      const doorX = resume ? spotAs('present', m.pos)[0] : Math.min(g0.r.right + 100, c.right - DOOR_W);
       makeDoor(m, doorX, floor(g0), now);
       m.mode = 'stand'; m.state = 'entering'; m.t0 = now;
       m.rel = [doorX - c.left, floor(g0) - HIP[1] * U - c.top];
@@ -7607,11 +7566,10 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
         t => {                                       // step out, and let the door close behind
           m.el.style.opacity = '';
           m.door.closeAt = t + 750;
+          if (resume) { wait(m, t, .5); return; }
           const g = geo();
-          const x = habit === 'hang' ? spotAs('hang', m.pos)[0] : resume ? spotAs('stand', m.pos)[0] : g.r.right + 15;
-          // the resume stander crawls along the tops of the link words so it doesn't cover the text above
-          const crawl = resume && habit !== 'hang';
-          moveTo(m, t, [x, floor(g) - HIP[1] * U], { walk: true, crawl, speed: crawl ? 55 : resume ? 75 : 60, stride: 16 });
+          const x = habit === 'hang' ? spotAs('hang', m.pos)[0] : g.r.right + 15;
+          moveTo(m, t, [x, floor(g) - HIP[1] * U], { walk: true, speed: 60, stride: 16 });
         },
       ];
       if (habit === 'hang') {
@@ -7620,13 +7578,11 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
           m.mode = 'hang'; m.rel[1] -= (HAND_Y - HIP[1]) * U;
           moveTo(m, t, miniLanding(m), { settle: true, jump: true, dur: .5 });
         });
-      } else if (!resume) {
-        if (habit === 'lean') m.queue.push(() => { m.mode = 'lean'; });
-        else {
-          m.queue.push(t => moveTo(m, t, spotAs('stand', 1), { hop: 22 }));
-          m.queue.push(t => moveTo(m, t, spotAs('stand', m.pos), { walk: true }));
-          if (habit === 'sit') m.queue.push(t => { m.mode = 'sit'; moveTo(m, t, miniLanding(m), { settle: true }); });
-        }
+      } else if (habit === 'lean' || habit === 'present') m.queue.push(() => { m.mode = habit; });
+      else {
+        m.queue.push(t => moveTo(m, t, spotAs('stand', 1), { hop: 22 }));
+        m.queue.push(t => moveTo(m, t, spotAs('stand', m.pos), { walk: true }));
+        if (habit === 'sit') m.queue.push(t => { m.mode = 'sit'; moveTo(m, t, miniLanding(m), { settle: true }); });
       }
       nextStep(m, now);
     }
@@ -7639,17 +7595,12 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
         if (m.group === 'resume') updateLit();
       }
     }
-    const CRAWL_DROP = (HIP[1] - .14) * MINI_UNIT;   // hip height drops from standing to lying flat
     function updateMini(m, now, dt) {
       if (m.state === 'idle') return;
       if (m.door) updateDoor(m, now);
       const t = (now - (m.state === 'perched' ? m.landT : m.t0)) / 1000;
       if (still()) Object.assign(m.pose, miniPose(m, t)); else springTo(m, miniPose(m, t), dt);
       drawMini(m);
-      // Crawling or lying lowers the hip to the words; ease it down and back up so standing is smooth.
-      const flat = m.move ? m.move.crawl : m.lowRest && m.mode === 'stand';
-      m.crawl = (m.crawl || 0) + ((flat ? 1 : 0) - (m.crawl || 0)) * Math.min(1, dt * 6);
-      const low = m.crawl * CRAWL_DROP;
       if (m.move) {
         const u = Math.min(1, (now - m.move.t0) / 1000 / m.move.dur);
         // walks go at an even pace; a jump overshoots a touch and settles onto the catch
@@ -7665,7 +7616,7 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
           const hx = m.move.from[0] + (m.move.to[0] - m.move.from[0]) * (u >= 1 ? 1 : (k + ease) / n);
           placeMini(m, hx, m.move.from[1], -dir * 16 * Math.sin(f * Math.PI));
         }
-        else if (m.move.walk) placeMini(m, x, m.move.from[1] + low - 1.5 * Math.abs(Math.sin(u * m.move.steps * Math.PI)), 0);
+        else if (m.move.walk) placeMini(m, x, m.move.from[1] - 1.5 * Math.abs(Math.sin(u * m.move.steps * Math.PI)), 0);
         else {
           const dirn = Math.sign(m.move.to[0] - m.move.from[0]);
           const lift = m.mode === 'sit' ? HIP[1] * MINI_UNIT * Math.sin(u * Math.PI) : 0;   // sitters stand up to hop
@@ -7689,7 +7640,7 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
         return;
       }
       const squash = t < .4 ? 1 - .3 * Math.sin(t / .4 * Math.PI) * Math.exp(-t * 3) : 1;
-      placeMini(m, m.rel[0], m.rel[1] + low, 0, squash);
+      placeMini(m, m.rel[0], m.rel[1], 0, squash);
     }
 
 
