@@ -3891,7 +3891,7 @@
       pointer-events: none;
       z-index: -1;
     }
-    /* Little white figures that live on the headings and the resume links. They never take pointer
+    /* Little white figures that live on the section headings. They never take pointer
        events, so every click reaches the page underneath. While falling they are fixed to the
        viewport; once landed they sit inside the heading's section or the links row. */
     .mini {
@@ -3918,9 +3918,6 @@
     }
     .mini-door i { position: absolute; inset: 0; background: #050505; transform-origin: left center; }
     .contact-links-row { position: relative; }
-    /* A resume link with a figure on it is lit in the landscape's warm contour colour. */
-    .contact-links-row a.lit { color: #dcc299; }
-    .contact-links-row a.lit::after { width: 100%; background: currentColor; }
   </style>
   <!-- Without JS nothing removes the loader or adds .in-view / .name-revealed / .hero-blast-below -->
   <noscript><style>
@@ -6881,7 +6878,7 @@
      into the same height field (a raised plateau shaped like a person, so the existing contour
      lines bend along its outline). It crosses the screen in passes through empty bands, rippling
      the landscape, and at Reach Out lands on the paragraph and points at the resumes. Little
-     white figures settle on each section heading and on the two resume links.
+     white figures settle on each section heading.
      Nothing rewinds on scroll-up. Phones get the background only; reduced motion and Data Saver
      get a still surface, with the figures placed rather than animated. */
   ;(function initLossLandscape() {
@@ -7273,9 +7270,7 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
          sit    on the top edge, legs dangling over the letters; hops to a new spot now and then
          hang   by its hands from the baseline, swinging; moves hand over hand
          lean   against the end of the word, arms folded on the last letter, legs crossed
-         present  (the resume pair) stand beside their resume link, pointing down at it, waving now
-                and then; one at the start of the first link, one at the end of the last. They arrive
-                after the caped flyer lands. They never take clicks; those reach the page underneath. */
+       They never take clicks; those reach the page underneath. */
     const MINI_W = 50, MINI_VB = [-.6, -.05, 1.2, 1.25];
     const MINI_UNIT = MINI_W / MINI_VB[2], HIP_FRAC = (MINI_VB[3] + MINI_VB[1] - HIP[1]) / MINI_VB[3];
     const SVGNS = 'http://www.w3.org/2000/svg';
@@ -7283,7 +7278,6 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
     const MINI_OPTS = { bigHead: true, noCape: true };
 
     // A host is a run of text a figure can live on: its box, where its letters' tops are and its baseline.
-    const linkHost = a => ({ el: a, rect: () => a.getBoundingClientRect(), top: r => r.top, base: r => r.bottom - 1 });
     function headingHost(h) {
       // Width comes from the letters, height from the heading's own box: the letters slide up into
       // place when the heading reveals, so their boxes can sit lower for a moment.
@@ -7297,25 +7291,12 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
     }
     function makeFigure(o) {
       return {
-        hi: 0, pos: 0, move: null, nextMove: 0, state: 'idle', t0: 0, landT: 0, hover: false, rel: [0, 0],
+        hi: 0, pos: 0, move: null, nextMove: 0, state: 'idle', t0: 0, landT: 0, rel: [0, 0],
         pose: { ...REST }, vel: Object.fromEntries(KEYS.map(key => [key, 0])), el: null, lines: [], head: null,
         seed: rnd(0, 10), ...o,
       };
     }
     const host = m => m.hosts[m.hi];
-
-    // The resume pair.
-    const linkRow = document.querySelector('.contact-links-row');
-    const resumeHosts = resumeLinks.map(linkHost);
-    const minis = resumeLinks.map((a, k) => makeFigure({
-      group: 'resume', hosts: resumeHosts, hi: k, mode: 'present', flip: k === 0, container: linkRow,
-    }));
-    minis.forEach(m => resumeLinks.forEach(link => {
-      const on = v => () => { if (link === host(m).el) m.hover = v; };
-      link.addEventListener('mouseenter', on(true)); link.addEventListener('mouseleave', on(false));
-      link.addEventListener('focus', on(true)); link.addEventListener('blur', on(false));
-    }));
-    const updateLit = () => resumeLinks.forEach(a => a.classList.toggle('lit', minis.some(m => m.state === 'perched' && host(m).el === a)));
 
     // One figure per section heading, each with its own habit.
     const HEADING_MODES = ['sit', 'lean', 'stand', 'hang', 'sit', 'stand', 'lean'];
@@ -7326,7 +7307,7 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
         pos: mode === 'lean' ? 1 : rnd(.2, .8),
       });
     });
-    const allFigs = minis.concat(headingFigs);
+    const allFigs = headingFigs;
 
     function makeMini(m) {
       const svg = document.createElementNS(SVGNS, 'svg');
@@ -7362,7 +7343,6 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
         case 'stand': return [along(10), top - 2 - HIP[1] * MINI_UNIT];
         case 'sit':   return [along(14), top + 3];
         case 'lean':  return [r.right + 15, base - HIP[1] * MINI_UNIT];
-        case 'present': return [m.flip ? r.left - 15 : r.right + 15, base - HIP[1] * MINI_UNIT];
         default:      return [along(22), base];
       }
     }
@@ -7374,8 +7354,8 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
       const u = m.move ? (performance.now() - m.move.t0) / 1000 / m.move.dur : 0;
 
       if (m.mode === 'hang') {
-        // both hands on the words, legs kicking; faster kicks on hover
-        const k = m.hover ? 11 : 3.2, a = m.hover ? .35 : .18;
+        // both hands on the words, legs kicking
+        const k = 3.2, a = .18;
         Object.assign(T, HANG);
         T.gL1 = -.06 + a * Math.sin(t * k); T.gL2 = .2 + .15 * Math.sin(t * k + 1);
         T.gR1 = .06 - a * Math.sin(t * k); T.gR2 = -.2 - .15 * Math.sin(t * k + 1);
@@ -7407,10 +7387,6 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
         T.aL1 = -2.4; T.aR1 = 2.4; T.gL1 = -.45; T.gL2 = 1.1; T.gR1 = .45; T.gR2 = -1.1;
         return T;
       }
-      if (m.hover) {
-        T.aL1 = -2.7 + .2 * Math.sin(t * 14); T.aR1 = 2.7 - .2 * Math.sin(t * 14); T.aL2 = T.aR2 = 0;
-        return T;
-      }
       if (m.mode === 'sit') {
         // thighs over the edge, shins swinging, hands on the ledge
         T.gL1 = -1.4; T.gL2 = 1.4 + .3 * Math.sin(t * 3); T.gR1 = 1.4; T.gR2 = -1.4 - .3 * Math.sin(t * 3 + 1.4);
@@ -7427,19 +7403,6 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
         if (waving) wave();
         return T;
       }
-      if (m.mode === 'present') {
-        // Built standing to the right of its link: the near hand points down at the label, the
-        // other rests on the hip and now and then waves at the visitor. `flip` mirrors it for the
-        // figure on the link's left.
-        T.lean = -.06; T.head = -.2 + .06 * Math.sin(tt * .8);
-        T.aL1 = -1.1 + .05 * Math.sin(tt * 2); T.aL2 = -.1; T.aR1 = .55; T.aR2 = -1.9;
-        T.gL1 = -.14; T.gR1 = .1;
-        if (waving) { wave(); T.head = -.08; }
-        if (!m.flip) return T;
-        const M = { ...T, lean: -T.lean, head: -T.head };
-        for (const [a, b] of [['aL1', 'aR1'], ['aL2', 'aR2'], ['gL1', 'gR1'], ['gL2', 'gR2']]) { M[a] = -T[b]; M[b] = -T[a]; }
-        return M;
-      }
       // stand
       // on a heading: hands on hips, looking around
       T.aL1 = -.55; T.aL2 = 1.9; T.aR1 = .55; T.aR2 = -1.9;
@@ -7448,7 +7411,7 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
       return T;
     }
 
-    // Wander to a new spot along the words. Leaners and the resume pair stay put.
+    // Wander to a new spot along the words. Leaners stay put.
     function clearBelow(m) {
       const [x, y] = miniLanding(m);
       for (const dy of [22, 34, 46]) {
@@ -7458,7 +7421,7 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
       return true;
     }
     function wander(m, now) {
-      if (m.mode === 'lean' || m.mode === 'present') { m.nextMove = now + 1e9; return; }
+      if (m.mode === 'lean') { m.nextMove = now + 1e9; return; }
       const c = m.container.getBoundingClientRect(), from = m.rel.slice(), hiBefore = m.hi, posBefore = m.pos;
       if (m.hosts.length > 1 && Math.random() < .5) { m.hi = (m.hi + 1) % m.hosts.length; m.pos = rnd(.1, .9); }
       else { let p; do p = rnd(0, 1); while (Math.abs(p - m.pos) < .3); m.pos = p; }
@@ -7467,9 +7430,7 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
         for (let i = 0; i < 10 && !clearBelow(m); i++) m.pos = rnd(0, 1);
         if (!clearBelow(m)) { m.hi = hiBefore; m.pos = posBefore; m.nextMove = now + 3000; return; }
       }
-      m.hover = false;
       const [x, y] = miniLanding(m), to = [x - c.left, y - c.top];
-      if (m.group === 'resume') updateLit();
       if (placed()) { m.rel = to; m.landT = now; kick(); return; }
       const dist = Math.abs(to[0] - from[0]);
       const walk = m.mode === 'stand' && m.hi === hiBefore;
@@ -7489,7 +7450,6 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
       m.container.appendChild(m.el);
       m.state = 'perched'; m.landT = now; m.rel = [x - c.left, y - c.top];
       m.nextMove = now + rnd(4000, 8000); m.swingKick = 16;   // the catch sets it swinging
-      if (m.group === 'resume') updateLit();
     }
     function arrive(m, now) {
       if (m.mode === 'hang') for (let i = 0; i < 10 && !clearBelow(m); i++) m.pos = rnd(0, 1);
@@ -7515,8 +7475,6 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
        Heading figures: the door stands on the baseline a little past the end of the word. The
        figure walks to the end of the word and takes up its habit: a leaner stops there; a stander or
        sitter hops up onto the letters and walks to its spot (a sitter then sits down).
-       Resume pair: once the flyer points at the links, a door opens right where each one stands,
-       in the gap beside its link, and the figure steps out of it.
        Hangers always come from below: their door stands on a lower floor under
        the words, they walk underneath to their spot and jump up to catch the baseline. */
     const HAND_Y = rig(HANG, MINI_OPTS).hnL[1];
@@ -7545,7 +7503,7 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
       makeMini(m);
       m.el.classList.add('perched');
       m.container.appendChild(m.el);
-      const habit = m.mode, U = MINI_UNIT, resume = m.group === 'resume';
+      const habit = m.mode, U = MINI_UNIT;
       // Geometry is read fresh at every step: the page may scroll while the figure is on its way.
       const geo = () => { const H = host(m), r = H.rect(); return { r, top: H.top(r), base: H.base(r) }; };
       const spotAs = (mode, pos) => {   // where the anchor would be in `mode` at `pos` along the words
@@ -7554,8 +7512,7 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
       // The floor the figure walks on (its feet): below the words for a hanger, the baseline for the others.
       const floor = g => habit === 'hang' ? g.base + HAND_Y * U + 18 : g.base;
       const g0 = geo(), c = m.container.getBoundingClientRect();
-      // the links row has no room to walk in without crossing other labels, so its door is the spot itself
-      const doorX = resume ? spotAs('present', m.pos)[0] : Math.min(g0.r.right + 100, c.right - DOOR_W);
+      const doorX = Math.min(g0.r.right + 100, c.right - DOOR_W);
       makeDoor(m, doorX, floor(g0), now);
       m.mode = 'stand'; m.state = 'entering'; m.t0 = now;
       m.rel = [doorX - c.left, floor(g0) - HIP[1] * U - c.top];
@@ -7566,7 +7523,6 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
         t => {                                       // step out, and let the door close behind
           m.el.style.opacity = '';
           m.door.closeAt = t + 750;
-          if (resume) { wait(m, t, .5); return; }
           const g = geo();
           const x = habit === 'hang' ? spotAs('hang', m.pos)[0] : g.r.right + 15;
           moveTo(m, t, [x, floor(g) - HIP[1] * U], { walk: true, speed: 60, stride: 16 });
@@ -7578,7 +7534,7 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
           m.mode = 'hang'; m.rel[1] -= (HAND_Y - HIP[1]) * U;
           moveTo(m, t, miniLanding(m), { settle: true, jump: true, dur: .5 });
         });
-      } else if (habit === 'lean' || habit === 'present') m.queue.push(() => { m.mode = habit; });
+      } else if (habit === 'lean') m.queue.push(() => { m.mode = 'lean'; });
       else {
         m.queue.push(t => moveTo(m, t, spotAs('stand', 1), { hop: 22 }));
         m.queue.push(t => moveTo(m, t, spotAs('stand', m.pos), { walk: true }));
@@ -7592,7 +7548,6 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
       if (!m.move && m.state === 'entering') {
         m.state = 'perched'; m.landT = now; m.nextMove = now + rnd(4000, 8000);
         if (m.mode === 'hang') m.swingKick = 12;
-        if (m.group === 'resume') updateLit();
       }
     }
     function updateMini(m, now, dt) {
@@ -7634,8 +7589,8 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
         if (allFigs.some(o => o !== m && o.group === m.group && o.move)) m.nextMove = now + 1200; else { wander(m, now); return; }
       }
       if (m.mode === 'hang') {
-        // the catch sets it swinging; it settles into a lazy sway (bigger while hovered)
-        const swing = ((m.swingKick || 0) * Math.exp(-t * 1.1) + (m.hover ? 12 : 5) * Math.min(1, t)) * Math.sin(t * 2.6);
+        // the catch sets it swinging; it settles into a lazy sway
+        const swing = ((m.swingKick || 0) * Math.exp(-t * 1.1) + 5 * Math.min(1, t)) * Math.sin(t * 2.6);
         placeMini(m, m.rel[0], m.rel[1], still() ? 0 : swing);
         return;
       }
@@ -7679,11 +7634,6 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
         steer(now, dt);
         const T = targets(now);
         if (calm) Object.assign(F.pose, T); else springTo(F, T, dt);
-      }
-      // The resume pair drops once the flyer starts pointing.
-      if (show && F.state === 'landed') {
-        const age = (now - F.landedAt) / 1000;
-        minis.forEach((m, k) => { if (m.state === 'idle' && age >= 2.1 + k * .45) arrive(m, now); });
       }
       // Each heading's figure drops in the first time its heading has revealed and is well in view.
       if (show) headingFigs.forEach(m => {
